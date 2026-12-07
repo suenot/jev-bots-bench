@@ -1,0 +1,21 @@
+{
+  "schema_version": "arena-flat-margins/1",
+  "quantile": 0.25,
+  "models": {
+    "kairos": {
+      "margin": 0.01562,
+      "n": 1382,
+      "source_sha256": "95c2323ceadbf4924ecaa8a357c2be99ff332c97aff66397ab2dc1009a392978"
+    },
+    "laya": {
+      "margin": 0.2281,
+      "n": 1382,
+      "source_sha256": "170d725f2fe6ca039e381cd6701e57a9a14e705f7e29631babead343f6f99e06"
+    },
+    "nico_open_jev": {
+      "margin": 0.111682,
+      "n": 1382,
+      "source_sha256": "8b009fb79a2c7c36c335163c56e8b4f8c0ee93f6aaba92109cccf328add280aa"
+    }
+  }
+}

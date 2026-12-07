@@ -1,0 +1,48 @@
+{
+  "schema_version": "arena-config/1",
+  "config_version": 1,
+  "note": "Weekly paper-trading arena. Frozen before a round starts; a change is a new config_version and applies from the next Monday.",
+  "pairs": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "LINKUSDT",
+    "DOTUSDT",
+    "TRXUSDT",
+    "BCHUSDT",
+    "UNIUSDT"
+  ],
+  "tracks": [
+    "A",
+    "B"
+  ],
+  "start_equity_usd": 100000,
+  "leverage": 1,
+  "round": {
+    "starts": "Monday 00:00 UTC",
+    "ends": "Sunday 23:00 UTC decision, exit at Monday 00:00 UTC",
+    "decision_interval_minutes": 60,
+    "decisions_per_pair": 168
+  },
+  "execution": {
+    "fill": "open of the next hour after the decision",
+    "fee_bps": 5,
+    "slippage_bps": 4,
+    "funding": "not modeled",
+    "real_orders": false
+  },
+  "actions": [
+    "long",
+    "short",
+    "flat"
+  ],
+  "flat_rule": {
+    "kind": "model_quantile",
+    "quantile": 0.25,
+    "margins_file": "arena/flat-margins.json",
+    "default_margin": 0.05,
+    "note": "A probability answer within margin of 0.5 means flat. The margin is per model, frozen before round 1 from that model's published historical responses, so models with different confidence scales go flat about equally often. An answer without probabilities cannot be flat; an adapter error or a late answer is flat."
+  },
+  "deadline_us": 3600000000
+}

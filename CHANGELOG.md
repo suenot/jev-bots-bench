@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Weekly arena groundwork (`arena/`): frozen config (nine USDT pairs, 100,000 USD start split into equal slots, long / short / flat, fees as in the benchmark), the decision policy that maps an adapter answer to an action, and `calibrate.py`, which freezes a flat margin per model from its published historical answers so models with different confidence scales go flat about equally often. Adapter errors and late answers are flat; latency is in microseconds. No live runs yet.
+
 ### Changed
 
 - Clarify when checkpoint hash manifests were recorded relative to the initial inference runs.
