@@ -34,16 +34,16 @@ def context_text(series_map: dict, day: str) -> str:
     parts = []
     spx = sessions_before(series_map.get("cboe:SPX", []), day, 6)
     if len(spx) == 6:
-        parts.append(f"S&P 500 1-day return {spx[-1][1] / spx[-2][1] - 1:+.4f}, 5-day return {spx[-1][1] / spx[0][1] - 1:+.4f}")
+        parts.append(f"S&P 500 1-day {spx[-1][1] / spx[-2][1] - 1:+.4f}, 5-day {spx[-1][1] / spx[0][1] - 1:+.4f}")
     vix = sessions_before(series_map.get("cboe:VIX", []), day, 6)
     if len(vix) == 6:
-        parts.append(f"VIX level {vix[-1][1]:.2f}, 1-day change {vix[-1][1] - vix[-2][1]:+.2f}, 5-day change {vix[-1][1] - vix[0][1]:+.2f}")
+        parts.append(f"VIX {vix[-1][1]:.1f}, 1-day {vix[-1][1] - vix[-2][1]:+.1f}")
     dgs = sessions_before(series_map.get("fred:DGS10", []), day, 6)
     if len(dgs) == 6:
-        parts.append(f"10-year Treasury yield {dgs[-1][1]:.2f} percent, 5-day change {dgs[-1][1] - dgs[0][1]:+.2f} points")
+        parts.append(f"10-year yield {dgs[-1][1]:.2f} percent, 5-day {dgs[-1][1] - dgs[0][1]:+.2f}")
     if not parts:
         return ""
-    return " Daily market context from the last closed sessions: " + "; ".join(parts) + "."
+    return " Daily context: " + "; ".join(parts) + "."
 
 
 def build_state_a(closes: list[float], context: str = "") -> str:
@@ -56,11 +56,11 @@ def build_state_a(closes: list[float], context: str = "") -> str:
     r168 = closes[-1] / closes[0] - 1
     vol24 = _stdev(log_returns[-24:])
     vol168 = _stdev(log_returns)
-    return (f"{TRACK_A_INTRO} Trailing 1-hour return: {r1:+.6f}; trailing 24-hour return: {r24:+.6f}; "
-            f"trailing 168-hour return: {r168:+.6f}; 24-hour hourly log-return volatility: {vol24:.6f}; "
-            f"168-hour hourly log-return volatility: {vol168:.6f}. "
-            "Hourly log returns of the last 24 hours oldest to newest: "
-            + ", ".join(f"{v:+.6f}" for v in log_returns[-24:]) + "." + context)
+    # The 256-token state limit of the tightest model (nico_open_jev) bounds this text: 4 decimals, 12 hourly returns.
+    return (f"{TRACK_A_INTRO} Trailing 1-hour return: {r1:+.4f}; 24-hour: {r24:+.4f}; 168-hour: {r168:+.4f}; "
+            f"24-hour volatility: {vol24:.4f}; 168-hour volatility: {vol168:.4f}. "
+            "Hourly log returns of the last 12 hours oldest to newest: "
+            + ", ".join(f"{v:+.4f}" for v in log_returns[-12:]) + "." + context)
 
 
 def input_hash(states: list[str]) -> str:

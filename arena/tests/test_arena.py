@@ -96,18 +96,18 @@ class SimTests(unittest.TestCase):
 class StateTests(unittest.TestCase):
     def test_state_text(self):
         closes = [100.0 * (1.001 ** i) for i in range(169)]
-        text = state.build_state_a(closes, " Daily market context from the last closed sessions: x.")
+        text = state.build_state_a(closes, " Daily context: x.")
         self.assertIn("next one-hour return", text)
         self.assertNotIn("BTC", text)
         returns = text.split("oldest to newest: ")[1].split(". Daily")[0].rstrip(".").split(", ")
-        self.assertEqual(len(returns), 24)
+        self.assertEqual(len(returns), 12)
         with self.assertRaises(ValueError):
             state.build_state_a(closes[:-1])
 
     def test_context_needs_history(self):
         series = {"cboe:VIX": [(f"2026-02-0{d}", 15.0 + d) for d in range(1, 8)]}
         text = state.context_text(series, "2026-02-09")
-        self.assertIn("VIX level 22.00", text)
+        self.assertIn("VIX 22.0", text)
         self.assertNotIn("S&P", text)
         self.assertEqual(state.context_text({}, "2026-02-09"), "")
 
