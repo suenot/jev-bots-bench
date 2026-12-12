@@ -1,0 +1,62 @@
+{
+  "schema_version": "arena-models/1",
+  "note": "Models of the arena. Paths are relative to --bench-root (server1: /mnt/second/jev-bots-bench). Venvs, weights and the node runtime are the ones the weekly benchmark pinned.",
+  "models": [
+    {
+      "id": "laya",
+      "kind": "local-cpu",
+      "runtime": "python",
+      "venv": ".venv-laya",
+      "shards": 2,
+      "timeout_seconds": 300,
+      "env": {
+        "LAYA_MODEL_PATH": "models/laya",
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "id": "gliner25",
+      "kind": "local-cpu",
+      "runtime": "python",
+      "venv": ".venv-gliner",
+      "shards": 3,
+      "timeout_seconds": 300,
+      "env": {
+        "GLINER_MODEL_PATH": "models/gliner25",
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false"
+      }
+    },
+    {
+      "id": "nico_open_jev",
+      "kind": "local-cpu",
+      "runtime": "node",
+      "node": ".runtime-nico-open-jev/node-v22.16.0-linux-x64/bin/node",
+      "shards": 2,
+      "timeout_seconds": 300,
+      "env": {
+        "NICO_OPEN_JEV_SOURCE_DIR": ".runtime-nico-open-jev/source",
+        "NICO_OPEN_JEV_MODEL_PATH": "models/nico-open-jev",
+        "OMP_NUM_THREADS": "2"
+      }
+    },
+    {
+      "id": "kairos",
+      "kind": "api",
+      "runtime": "python-isolated",
+      "shards": 2,
+      "timeout_seconds": 120,
+      "env_required": [
+        "KAIROS_API_KEY"
+      ],
+      "env": {}
+    }
+  ]
+}

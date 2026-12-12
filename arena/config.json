@@ -1,7 +1,7 @@
 {
   "schema_version": "arena-config/1",
-  "config_version": 1,
-  "note": "Weekly paper-trading arena. Frozen before a round starts; a change is a new config_version and applies from the next Monday.",
+  "config_version": 2,
+  "note": "Weekly paper-trading arena. Frozen before a round starts; a change is a new config_version and applies from the next Monday. Version 2 (2026-12-13): hourly state text, context series, baselines and the exact decision/fill timing.",
   "pairs": [
     "BTCUSDT",
     "ETHUSDT",
@@ -21,9 +21,22 @@
   "leverage": 1,
   "round": {
     "starts": "Monday 00:00 UTC",
-    "ends": "Sunday 23:00 UTC decision, exit at Monday 00:00 UTC",
     "decision_interval_minutes": 60,
-    "decisions_per_pair": 168
+    "decisions_per_pair": 168,
+    "first_decision": "Sunday 23:00 UTC before the round, filled at Monday 00:00 UTC",
+    "last_decision": "Sunday 22:00 UTC, filled at Sunday 23:00 UTC",
+    "exit": "open of the next Monday 00:00 UTC; every position is closed at that price"
+  },
+  "state": {
+    "horizon": "one-hour",
+    "closes_needed": 169,
+    "pair_names_hidden": true,
+    "context_series": [
+      "cboe:SPX",
+      "cboe:VIX",
+      "fred:DGS10"
+    ],
+    "context_note": "Daily sessions strictly before the decision's UTC date; a session of the decision day is never used."
   },
   "execution": {
     "fill": "open of the next hour after the decision",
@@ -43,6 +56,16 @@
     "margins_file": "arena/flat-margins.json",
     "default_margin": 0.05,
     "note": "A probability answer within margin of 0.5 means flat. The margin is per model, frozen before round 1 from that model's published historical responses, so models with different confidence scales go flat about equally often. An answer without probabilities cannot be flat; an adapter error or a late answer is flat."
+  },
+  "baselines": {
+    "random_seed": "arena-v1",
+    "momentum_hours": 24,
+    "names": [
+      "hold",
+      "flat",
+      "momentum_24h",
+      "random"
+    ]
   },
   "deadline_us": 3600000000
 }
