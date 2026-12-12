@@ -51,6 +51,19 @@ class DataTests(unittest.TestCase):
         self.assertEqual(data.sessions_before(series, "2026-02-09", 5), [("2026-02-05", 1.0), ("2026-02-06", 2.0)])
 
 
+class SeriesTests(unittest.TestCase):
+    def test_scalar_and_ohlc_revisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, kind, obs in (("A", "daily_scalar", [{"session_date": "2026-01-02", "value": 5.0}, {"session_date": "2026-01-01", "value": None}]),
+                                    ("B", "daily_ohlc", [{"session_date": "2026-01-02", "open": 1, "high": 3, "low": 1, "close": 2.5}])):
+                base = Path(tmp) / "t" / name
+                base.mkdir(parents=True)
+                (base / "latest.json").write_text(json.dumps({"revision_sha256": "r"}))
+                (base / "r.json").write_text(json.dumps({"schema_version": "daily-series/1", "series_id": f"t:{name}", "observation_kind": kind, "observations": obs}))
+            self.assertEqual(data.load_series(tmp, "t:A"), [("2026-01-02", 5.0)])
+            self.assertEqual(data.load_series(tmp, "t:B"), [("2026-01-02", 2.5)])
+
+
 class SimTests(unittest.TestCase):
     COST = 0.0009
 

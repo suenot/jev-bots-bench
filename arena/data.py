@@ -72,7 +72,11 @@ def load_series(series_dir: Path, series_id: str) -> list[tuple]:
     revision = json.loads((base / f"{latest['revision_sha256']}.json").read_text())
     if revision.get("schema_version") != "daily-series/1" or revision.get("series_id") != series_id:
         raise ValueError(f"unexpected revision for {series_id}")
-    rows = [(item["session_date"], float(item["value"])) for item in revision["observations"] if item.get("value") is not None]
+    kind = revision.get("observation_kind")
+    field = {"daily_scalar": "value", "daily_ohlc": "close"}.get(kind)
+    if field is None:
+        raise ValueError(f"{series_id}: unsupported observation kind {kind}")
+    rows = [(item["session_date"], float(item[field])) for item in revision["observations"] if item.get(field) is not None]
     rows.sort()
     return rows
 
