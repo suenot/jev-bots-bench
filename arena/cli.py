@@ -91,6 +91,8 @@ def build_command(spec: dict, bench_root: Path, repo_root: Path) -> tuple:
         command = [sys.executable, "-I", "-S", str(adapter)]
     else:
         raise ValueError(f"unknown runtime {runtime}")
+    if spec.get("cpu_affinity"):
+        command = ["taskset", "-c", spec["cpu_affinity"]] + command
     env = {}
     for key, value in spec.get("env", {}).items():
         env[key] = str(bench_root / value) if ("PATH" in key or key.endswith("_DIR")) else value

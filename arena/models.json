@@ -1,6 +1,6 @@
 {
   "schema_version": "arena-models/1",
-  "note": "Models of the arena. Paths are relative to --bench-root (server1: /mnt/second/jev-bots-bench). Venvs, weights and the node runtime are the ones the weekly benchmark pinned.",
+  "note": "Models of the arena. Paths are relative to --bench-root (server1: /mnt/second/jev-bots-bench). Venvs, weights and the node runtime are the ones the weekly benchmark pinned. cpu_affinity pins a model to those cores with taskset: the node runtime of nico_open_jev otherwise spawns a thread per core and starves the other models.",
   "models": [
     {
       "id": "laya",
@@ -45,7 +45,8 @@
         "NICO_OPEN_JEV_SOURCE_DIR": ".runtime-nico-open-jev/source",
         "NICO_OPEN_JEV_MODEL_PATH": "models/nico-open-jev",
         "OMP_NUM_THREADS": "2"
-      }
+      },
+      "cpu_affinity": "20-23"
     },
     {
       "id": "kairos",
