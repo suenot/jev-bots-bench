@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-13
+
+### Added
+
+- Kairos (Minara Cloud API, key `MINARA_CLOUD_KEY` from the owner's shell profile, passed to the adapter as `KAIROS_API_KEY`) joins both replay rounds: 1512 decisions each, one answer lost to an adapter exit in 2026-W08 and counted as flat. Result: -13.82% (2026-W07) and -13.36% (2026-W08), hourly accuracy 49.8% and 51.3%, 913 and 1004 trades, median latency 0.85 s. Kairos is below hold and flat like the local models; only random is worse.
+
 ## [0.8.0] - 2026-12-13
 
 ### Added
