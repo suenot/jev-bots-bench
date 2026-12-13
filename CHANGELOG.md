@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- `arena/state_b.py`: model-facing text blocks of track B (derivatives, intraday and swing structure of the Control Panel smart-money sources, rule panel of the daily source, news) and the variants A, D, S1, S2, S3, SALL, N, FULL. Not wired into `prepare` yet; 6 tests.
+- `arena/state_b.py`: model-facing text blocks of track B (derivatives, intraday and swing structure of the Control Panel smart-money sources, rule panel of the daily source, news) and the variants A, D, S1, S2, S3, SALL, N, FULL. Variants are built from a prepared track A round by the new command `python3 -m arena prepare-b --src <round dir> --extras <dir> --variant D --out <dir>`: same events and plan, longer text, round id with the variant (2026-W07-D). 6 tests.
 
 ## [0.11.0] - 2026-12-13
 

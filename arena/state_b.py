@@ -10,7 +10,10 @@ Variants combine the blocks; "A" is the plain track A text.
 """
 from __future__ import annotations
 
+import json
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 HOUR = 3600
 VARIANTS = {
@@ -43,9 +46,9 @@ def derivatives_text(features: dict, decision_ts: int) -> str:
         parts.append(f"open interest 1-hour {_pct(now['oi_value'] / prev1['oi_value'] - 1)}")
     if "oi_value" in now and prev24.get("oi_value"):
         parts.append(f"24-hour {_pct(now['oi_value'] / prev24['oi_value'] - 1)}")
-    if "liq_long_usd" in now:
-        parts.append(f"liquidated in the last hour: longs {now['liq_long_usd'] / 1000:.0f} thousand USD, "
-                     f"shorts {now['liq_short_usd'] / 1000:.0f} thousand USD")
+    if "funding_rate" in now:  # no liquidation file for an hour means no liquidations
+        parts.append(f"liquidated in the last hour: longs {now.get('liq_long_usd', 0) / 1000:.0f} thousand USD, "
+                     f"shorts {now.get('liq_short_usd', 0) / 1000:.0f} thousand USD")
     if not parts:
         return ""
     return " Derivatives: " + "; ".join(parts) + "."
@@ -92,7 +95,7 @@ def smart_money_2_text(bars: dict, decision_ts: int) -> str:
         swept_low = any(b["low"] < pdl for b in recent) and last > pdl
         parts.append("previous-day high swept and rejected" if swept_high else
                      "previous-day low swept and rejected" if swept_low else
-                     f"previous-day range {(last / pdl - 1) * 100:+.2f} percent above low, {(last / pdh - 1) * 100:+.2f} percent from high")
+                     f"price vs previous-day low {(last / pdl - 1) * 100:+.2f} percent, vs high {(last / pdh - 1) * 100:+.2f} percent")
     hi, lo = max(b["high"] for b in hist), min(b["low"] for b in hist)
     pos = (last - lo) / (hi - lo) if hi > lo else 0.5
     zone = "premium" if pos > 0.5 else "discount"
@@ -166,3 +169,28 @@ def build_variant(variant: str, base: str, *, features=None, bars=None, decision
         elif block == "news":
             text += news_text(headlines or [])
     return text
+
+
+COIN_PATTERNS = {"BTCUSDT": r"\b(btc|bitcoin)\b", "ETHUSDT": r"\b(eth|ethereum)\b", "SOLUSDT": r"\b(sol|solana)\b",
+                 "BNBUSDT": r"\b(bnb)\b", "LINKUSDT": r"\b(link|chainlink)\b", "DOTUSDT": r"\b(dot|polkadot)\b",
+                 "TRXUSDT": r"\b(trx|tron)\b", "BCHUSDT": r"\b(bch|bitcoin cash)\b", "UNIUSDT": r"\b(uni|uniswap)\b"}
+
+
+def load_headlines(news_dir: Path) -> list[dict]:
+    """Messages of the Telegram archive of News Warehouse: channels only (groups are chat noise), sorted by time."""
+    news_dir = Path(news_dir)
+    chats = {str(c["id"]): c for c in json.loads((news_dir / "chats.json").read_text())}
+    rows = []
+    for path in sorted(news_dir.glob("2026-*.jsonl")):
+        for line in path.read_text().splitlines():
+            m = json.loads(line)
+            if chats.get(m["chat"], {}).get("chat_kind") != "channel" or not (m.get("text") or "").strip():
+                continue
+            rows.append({"ts": int(datetime.fromisoformat(m["ts"]).timestamp()), "text": " ".join(m["text"].split())})
+    return sorted(rows, key=lambda r: r["ts"])
+
+
+def headlines_for(rows: list[dict], pair: str, decision_ts: int, hours: int = 6) -> list[str]:
+    rx = re.compile(COIN_PATTERNS[pair], re.I)
+    picked = [r["text"] for r in rows if decision_ts - hours * HOUR < r["ts"] <= decision_ts and rx.search(r["text"])]
+    return picked[-3:]

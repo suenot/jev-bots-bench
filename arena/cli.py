@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import adapters, data, invoke, policy, rnd
+from . import adapters, data, invoke, policy, rnd, state
 
 ROOT = Path(__file__).resolve().parent.parent
 UTC = timezone.utc
@@ -69,6 +69,44 @@ def cmd_prepare(args) -> None:
                                    "source": args.source, "series_revisions": revisions,
                                    "events": len(planned["events"]), "prepared_at_us": int(time.time() * 1_000_000)})
     print(f"round {planned['round_id']}: {len(planned['events'])} events, input {planned['input_sha256'][:12]}")
+
+
+def cmd_prepare_b(args) -> None:
+    """Track B inputs of an already prepared round: the same events and plan, the state text extended by one variant.
+
+    The extras directory holds bars.json (hourly OHLC by pair), features/<COIN>.json (derivatives), cp-detections/<date>.json
+    (rule panel as of that day) and optionally news/<date>.jsonl. Events keep their ids and order, so a variant is paired
+    one to one with track A. The record is written under the round id plus the variant, e.g. 2026-W07-D."""
+    from . import state_b
+    src, out, extras = Path(args.src), Path(args.out), Path(args.extras)
+    events = [json.loads(line) for line in (src / "events.jsonl").read_text().splitlines() if line.strip()]
+    plan = json.loads((src / "plan.json").read_text())
+    meta = json.loads((src / "meta.json").read_text())
+    bars = {pair: {int(k): v for k, v in rows.items()} for pair, rows in json.loads((extras / "bars.json").read_text()).items()}
+    features = {pair: json.loads((extras / "features" / f"{pair[:-4]}.json").read_text()) for pair in bars}
+    detections, headlines = {}, state_b.load_headlines(extras / "news") if "news" in state_b.VARIANTS[args.variant] else None
+    new_events = []
+    for event, item in zip(events, plan):
+        if event["id"] != item["id"]:
+            raise SystemExit("events and plan are out of step")
+        day = datetime.fromtimestamp(item["decision_ts"], timezone.utc).strftime("%Y-%m-%d")
+        if day not in detections:
+            path = extras / "cp-detections" / f"{day}.json"
+            detections[day] = json.loads(path.read_text()) if path.exists() else []
+        text = state_b.build_variant(args.variant, event["state"], features=features[item["pair"]], bars=bars[item["pair"]],
+                                     decision_ts=item["decision_ts"], detections=detections[day],
+                                     headlines=state_b.headlines_for(headlines, item["pair"], item["decision_ts"]) if headlines is not None else None)
+        new_events.append({"id": event["id"], "state": text})
+    out.mkdir(parents=True, exist_ok=True)
+    write_jsonl(out / "events.jsonl", new_events)
+    for name in ("plan.json", "market.json"):
+        (out / name).write_text((src / name).read_text())
+    meta.update({"round_id": f"{meta['round_id']}-{args.variant}", "track": "B", "variant": args.variant,
+                 "base_input_sha256": meta["input_sha256"], "input_sha256": state.input_hash([e["state"] for e in new_events]),
+                 "prepared_at_us": int(time.time() * 1_000_000)})
+    write_json(out / "meta.json", meta)
+    longest = max(len(e["state"]) for e in new_events)
+    print(f"round {meta['round_id']}: {len(new_events)} events, longest state {longest} chars, input {meta['input_sha256'][:12]}")
 
 
 def model_specs(bench_root: Path, wanted: list) -> list:
@@ -174,6 +212,12 @@ def main(argv=None) -> None:
     prep.add_argument("--source", choices=sorted(data.SOURCES), default="legacy")
     prep.add_argument("--out", type=Path, required=True)
     prep.set_defaults(func=cmd_prepare)
+    prepb = sub.add_parser("prepare-b")
+    prepb.add_argument("--src", type=Path, required=True, help="state dir of a prepared track A round")
+    prepb.add_argument("--extras", type=Path, required=True)
+    prepb.add_argument("--variant", required=True)
+    prepb.add_argument("--out", type=Path, required=True)
+    prepb.set_defaults(func=cmd_prepare_b)
     inv = sub.add_parser("invoke")
     inv.add_argument("--out", type=Path, required=True)
     inv.add_argument("--bench-root", type=Path, default=Path("/mnt/second/jev-bots-bench"))
