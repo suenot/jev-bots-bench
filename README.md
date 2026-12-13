@@ -67,7 +67,7 @@ python3 -m arena settle --out STATE/2026-W07 --mode replay        # standard lib
 python3 -m unittest discover -s arena/tests -t .
 ```
 
-Rounds on historical data are marked `replay` and are diagnostic: a model may have seen those dates in training. The plan and the open points are in `control-panel/docs/JEV-WEEKLY-ARENA.md`.
+First results (2026-W07, W08, replay): no model beats staying flat; hourly accuracy is about 49%, fees on 600+ trades a round make it a loss. Rounds on historical data are marked `replay` and are diagnostic: a model may have seen those dates in training. The plan and the open points are in `control-panel/docs/JEV-WEEKLY-ARENA.md`.
 
 ## Repeat a run
 

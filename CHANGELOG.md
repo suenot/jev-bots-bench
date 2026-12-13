@@ -4,13 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-13
+
 ### Added
+
+- First two arena rounds, replayed on Warehouse history (`results/rounds/2026-W07.json`, `2026-W08.json` with decision journals; mode `replay`, diagnostic only: models may have seen these dates and the daily context uses the latest series revision). 1512 hourly decisions per model per round, no errors. Paper result over the week: flat 0.00%; hold -0.80% and -0.57%; nico_open_jev -5.78% and -7.80%; gliner25 -8.67% and -11.88%; laya -11.50% and -11.17%; 24-hour momentum -7.50% and -0.17%; random -17.29% and -14.00%. Hourly direction accuracy of the models is 47.6 to 50.2%, a coin flip, and the fee and slippage on 600+ trades a round turn that into a loss.
+- Replay runs on any host: the models (checked by checkpoint SHA-256) run on Apple silicon with torch 2.8.0 on CPU and a Homebrew node for nico_open_jev; laya and gliner25 answers match server1 exactly, nico_open_jev differs in the third decimal of its probability (node and platform floats), so every round is computed on one host.
 
 - Hourly arena engine (`arena/`, config version 2): Warehouse hourly bars, the model state text, a round planner that gives models only opaque ids and text, the long / short / flat policy with per-model margins, a paper simulator (fee and slippage per side, a long-to-short switch pays two units) with four baselines, hourly variants of the pinned adapters (SHA-256 checked), an invoker that turns a failed event into a flat answer and resumes after a stop, the `prepare`, `invoke` and `settle` commands and 33 offline tests.
 - Weekly arena groundwork (`arena/`): frozen config (nine USDT pairs, 100,000 USD start split into equal slots, long / short / flat, fees as in the benchmark), the decision policy that maps an adapter answer to an action, and `calibrate.py`, which freezes a flat margin per model from its published historical answers so models with different confidence scales go flat about equally often. Adapter errors and late answers are flat; latency is in microseconds. No live runs yet.
 
 ### Changed
 
+- `taskset` core pinning in the arena runner is used only where it exists (Linux).
 - Clarify when checkpoint hash manifests were recorded relative to the initial inference runs.
 - Host the static dashboard on Cloudflare Workers with a separate, allowlisted build directory.
 - Rebuild the dashboard around one pair-by-model matrix (return, drawdown or accuracy; full period or a single year; difference to hold or 7-day momentum), an accuracy table with Brier score and latency in microseconds or milliseconds, the full model catalog grouped by status, and the method summary. It uses the Marketmaker theme from themes.marketmaker.cc and coin logos from logos.marketmaker.cc, and follows the system light or dark mode.
