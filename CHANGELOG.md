@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-13
+
+### Added
+
+- Weekly arena on the site (section 05, `#arena`): week archive (newest first), a replay or live label, a switch for what the model sees (base text and the track B variants), a ranking table with return, drawdown, accuracy, share of flat answers, trades and latency p50, and the account curves of all models and baselines. It reads `data/rounds.json`, built by `scripts/build_site.py` from `results/rounds`; track B inputs are never published, only their hash. English and Russian.
+- Test for the public rounds view (no event text, 169 curve points, hashes present).
+
 ### Added
 
 - `arena/state_b.py`: model-facing text blocks of track B (derivatives, intraday and swing structure of the Control Panel smart-money sources, rule panel of the daily source, news) and the variants A, D, S1, S2, S3, SALL, N, FULL. Variants are built from a prepared track A round by the new command `python3 -m arena prepare-b --src <round dir> --extras <dir> --variant D --out <dir>`: same events and plan, longer text, round id with the variant (2026-W07-D). 6 tests.

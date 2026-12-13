@@ -70,6 +70,7 @@ c85 -41 130 -109 157 -240 8 -37 13 -68 12 -69 -1 -2 -48 19 -103 46 -121 59
     <a href="#protocol" data-i18n="nav.protocol">Protocol</a>
     <a href="#matrix" data-i18n="nav.matrix">Results</a>
     <a href="#accuracy" data-i18n="nav.accuracy">Accuracy</a>
+    <a href="#arena" data-i18n="nav.arena">Weekly arena</a>
     <a href="#catalog" data-i18n="nav.catalog">Models</a>
     <a href="#method" data-i18n="nav.method">Method</a>
     <a href="https://github.com/suenot/jev-bots-bench" rel="noopener">GitHub</a>
@@ -150,9 +151,27 @@ c85 -41 130 -109 157 -240 8 -37 13 -68 12 -69 -1 -2 -48 19 -103 46 -121 59
     </div>
   </section>
 
+  <section class="arena" id="arena" hidden>
+    <div class="wrap wide">
+      <p class="kicker mono" data-i18n="ar.kicker">05 / weekly arena</p>
+      <h2 class="h-big" data-i18n-html="ar.title">Every Monday. <span class="accent">Every hour.</span></h2>
+      <p class="body narrow" data-i18n="ar.lead">Each week all models paper-trade nine USDT pairs from 100,000 USD: one decision per pair per hour (long, short or flat), 168 hours, fees and slippage included. Results of a finished week never change.</p>
+      <div class="controls" role="group">
+        <div class="seg" id="ar-week" role="radiogroup" data-i18n-aria="ar.week" aria-label="Week"></div>
+        <div class="seg" id="ar-variant" role="radiogroup" data-i18n-aria="ar.variant" aria-label="Model input"></div>
+      </div>
+      <p class="hint" id="ar-hint" aria-live="polite"></p>
+      <div class="ar-grid">
+        <div class="matrix-scroll"><table class="matrix ar-table" id="ar-table"></table></div>
+        <figure class="ar-chart"><svg id="ar-curves" viewBox="0 0 640 320" role="img" data-i18n-aria="ar.curves" aria-label="Account value over the week"></svg><figcaption class="mono dim small" id="ar-legend"></figcaption></figure>
+      </div>
+      <p class="note mono" id="ar-note"></p>
+    </div>
+  </section>
+
   <section class="catalog" id="catalog">
     <div class="wrap">
-      <p class="kicker mono" data-i18n="ct.kicker">05 / catalog</p>
+      <p class="kicker mono" data-i18n="ct.kicker">06 / catalog</p>
       <h2 class="h-big" id="catTitle"></h2>
       <p class="body narrow" data-i18n="ct.lead">Returns appear only after a real model answer to every task. Pending and incompatible projects get no zeros and stay on the list.</p>
       <div class="cards" id="cards"></div>
@@ -161,7 +180,7 @@ c85 -41 130 -109 157 -240 8 -37 13 -68 12 -69 -1 -2 -48 19 -103 46 -121 59
 
   <section class="method" id="method">
     <div class="wrap">
-      <p class="kicker mono" data-i18n="me.kicker">06 / method</p>
+      <p class="kicker mono" data-i18n="me.kicker">07 / method</p>
       <h2 class="h-big" data-i18n-html="me.title">The same <span class="accent">for everyone</span>.</h2>
       <div class="notes" id="params"></div>
       <ul class="refs" id="refs"></ul>

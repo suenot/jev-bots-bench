@@ -26,6 +26,7 @@
     'nav.protocol': 'Протокол',
     'nav.matrix': 'Результаты',
     'nav.accuracy': 'Точность',
+    'nav.arena': 'Недельная арена',
     'nav.catalog': 'Модели',
     'nav.method': 'Методика',
     'hero.kicker': 'проект marketmaker.cc',
@@ -48,9 +49,15 @@
     'rk.kicker': '04 / точность и деньги',
     'rk.title': 'Точнее не значит <span class="accent">богаче</span>.',
     'rk.p': 'В подсчете точности каждая неделя весит одинаково. В портфеле итог за три года решают несколько крупных движений: модель, которая угадывает мелкие недели и пропускает большой рост, будет точной и бедной.',
-    'ct.kicker': '05 / каталог',
+    'ar.kicker': '05 / недельная арена',
+    'ar.title': 'Каждый понедельник. &lt;span class="accent"&gt;Каждый час.&lt;/span&gt;',
+    'ar.lead': 'Каждую неделю все модели торгуют на бумаге девятью парами USDT со 100 000 USD: одно решение на пару в час (лонг, шорт или вне рынка), 168 часов, с комиссией и проскальзыванием. Итоги завершенной недели не меняются.',
+    'ar.week': 'Неделя',
+    'ar.variant': 'Что видит модель',
+    'ar.curves': 'Стоимость счета за неделю',
+    'ct.kicker': '06 / каталог',
     'ct.lead': 'Доходность появляется только после настоящего ответа модели на все задания. Ожидающие и несовместимые проекты не получают нулей и не исчезают из списка.',
-    'me.kicker': '06 / методика',
+    'me.kicker': '07 / методика',
     'me.title': 'Одинаково <span class="accent">для всех</span>.',
     'foot.by': 'Jev Bots Bench · проект <a href="https://marketmaker.cc" rel="noopener">marketmaker.cc</a>',
     'foot.note': 'Ретроспективное исследование. Не инвестиционный совет.',
@@ -132,7 +139,7 @@
   });
   const STATUS_ORDER = ['measured', 'pending', 'blocked', 'incompatible', 'error'];
   const state = { period: 'full', metric: 'return', base: 'hold', unit: store.get('latencyUnit', 'us') };
-  let D, STATS;
+  let D, STATS, AR;
 
   // per-model full-period aggregates, computed once from summary.json
   function computeStats() {
@@ -512,6 +519,75 @@
     $('#cards').replaceChildren(...cards);
   }
 
+  /* ---------- weekly arena ---------- */
+  const AR_VARIANTS = () => ({
+    A: [T('Базовый текст', 'Base text'), T('свечи и макро-контекст, без названия монеты', 'candles and macro context, no coin name')],
+    D: [T('+ деривативы', '+ derivatives'), T('фандинг, базис, открытый интерес, ликвидации', 'funding, basis, open interest, liquidations')],
+    S1: [T('+ панель правил', '+ rule panel'), T('состояния дневных правил Control Panel (источник 1)', 'states of the daily Control Panel rules (source 1)')],
+    S2: [T('+ внутридневная структура', '+ intraday structure'), T('сессия, снятие ликвидности, premium и discount, FVG (источник 2)', 'session, liquidity sweep, premium and discount, FVG (source 2)')],
+    S3: [T('+ свинговая структура', '+ swing structure'), T('4-часовой FVG, структура по дням, выход из диапазона (источник 3)', '4-hour FVG, daily structure, range break (source 3)')],
+    SALL: [T('+ все источники стратегий', '+ all strategy sources'), T('панель правил и обе структуры вместе', 'rule panel and both structures together')],
+    N: [T('+ новости', '+ news'), T('заголовки по монете за 6 часов', 'headlines per coin for the last 6 hours')],
+    FULL: [T('+ все блоки', '+ every block'), T('деривативы, все источники стратегий и новости', 'derivatives, all strategy sources and news')],
+  });
+  const AR_COLORS = ['var(--acc)', 'var(--cool)', 'var(--vio)', 'var(--amb)', 'var(--hot)', '#7fd6a8', '#e58bd1', '#d9d36b', '#8aa4ff', '#ff9a7a'];
+  function renderArena() {
+    const sec = $('#arena');
+    const rounds = AR?.rounds ?? [];
+    if (!rounds.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const weeks = [...new Set(rounds.map((r) => r.week))].sort().reverse();
+    if (!weeks.includes(state.arWeek)) state.arWeek = weeks[0];
+    const inWeek = rounds.filter((r) => r.week === state.arWeek);
+    const order = Object.keys(AR_VARIANTS());
+    const variants = order.filter((v) => inWeek.some((r) => r.variant === v));
+    if (!variants.includes(state.arVariant)) state.arVariant = variants[0];
+    const draw = () => {
+      const round = rounds.find((r) => r.week === state.arWeek && r.variant === state.arVariant);
+      const V = AR_VARIANTS()[state.arVariant];
+      const start = new Date(round.start_us / 1000), stop = new Date(round.exit_us / 1000);
+      const fmtD = (d) => d.toLocaleDateString(LANG === 'en' ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      $('#ar-hint').textContent = (round.mode === 'replay' ? T('Повтор на истории', 'Replay on history') : T('Живой раунд', 'Live round')) + ' · ' + fmtD(start) + ' – ' + fmtD(stop) + ' · ' + V[1] + '.';
+      const rows = [...round.rows].sort((a, b) => b.return_pct - a.return_pct);
+      const maxAbs = Math.max(1, ...rows.map((r) => Math.abs(r.return_pct)));
+      const head = el('thead', {}, el('tr', {}, ...[T('Модель', 'Model'), T('Доходность', 'Return'), T('Просадка', 'Drawdown'), T('Точность', 'Accuracy'), T('Вне рынка', 'Flat'), T('Сделок', 'Trades'), T('Задержка p50', 'Latency p50')].map((h, i) => el('th', { class: i ? '' : 'rowhead', text: h }))));
+      const body = el('tbody', {}, ...rows.map((r, i) => {
+        const model = r.kind === 'model';
+        const d = r.decisions;
+        const bar = el('i', { class: 'ar-bar ' + (r.return_pct >= 0 ? 'up' : 'down'), style: 'width:' + Math.max(2, Math.abs(r.return_pct) / maxAbs * 100) + '%' });
+        return el('tr', { class: model ? '' : 'base' },
+          el('th', { class: 'rowhead' }, el('span', { class: 'name', text: r.name }), el('span', { class: 'sub', text: model ? T('модель', 'model') : T('базовое правило', 'baseline') })),
+          el('td', {}, el('span', { class: 'v ' + (r.return_pct > 0 ? 'pos' : r.return_pct < 0 ? 'neg' : ''), text: signed(r.return_pct, f2) + '%' }), el('span', { class: 'ar-track' }, bar)),
+          el('td', { text: f1.format(r.max_drawdown_pct) + '%' }),
+          el('td', { text: model && r.accuracy != null ? f1.format(r.accuracy * 100) + '%' : '·' }),
+          el('td', { text: model && d ? f0.format(d.flat / d.total * 100) + '%' : '·' }),
+          el('td', { text: f0.format(r.trades) }),
+          el('td', { text: model && r.latency_ms_p50 != null ? (state.unit === 'us' ? f0.format(r.latency_ms_p50 * 1000) + ' ' + T('мкс', 'µs') : f0.format(r.latency_ms_p50) + ' ' + T('мс', 'ms')) : '·' }));
+      }));
+      $('#ar-table').replaceChildren(head, body);
+      // account curves
+      const svg = $('#ar-curves'), W = 640, H = 320, pad = { l: 46, r: 10, t: 10, b: 22 };
+      const all = rows.flatMap((r) => r.curve), lo = Math.min(...all), hi = Math.max(...all);
+      const x = (i, n) => pad.l + (W - pad.l - pad.r) * i / (n - 1), y = (v) => pad.t + (H - pad.t - pad.b) * (1 - (v - lo) / Math.max(1, hi - lo));
+      const kids = [];
+      for (const v of [lo, (lo + hi) / 2, hi]) kids.push(sv('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': 0.12 }), sv('text', { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor', 'fill-opacity': 0.6 }, f0.format(v / 1000) + 'k'));
+      kids.push(sv('line', { x1: pad.l, x2: W - pad.r, y1: y(100000), y2: y(100000), stroke: 'currentColor', 'stroke-opacity': 0.35, 'stroke-dasharray': '3 4' }));
+      const legend = [];
+      rows.forEach((r, i) => {
+        const c = r.kind === 'baseline' ? 'currentColor' : AR_COLORS[i % AR_COLORS.length];
+        const dash = r.kind === 'baseline' ? '4 4' : null;
+        kids.push(sv('polyline', { fill: 'none', stroke: c, 'stroke-width': r.kind === 'baseline' ? 1.2 : 1.8, 'stroke-opacity': r.kind === 'baseline' ? 0.5 : 0.95, ...(dash ? { 'stroke-dasharray': dash } : {}), points: r.curve.map((v, k) => x(k, r.curve.length).toFixed(1) + ',' + y(v).toFixed(1)).join(' ') }));
+        legend.push(el('span', { style: 'color:' + c }, '■ ' + r.name));
+      });
+      svg.replaceChildren(...kids);
+      $('#ar-legend').replaceChildren(...legend.flatMap((n, i) => i ? [' ', n] : [n]));
+      $('#ar-note').textContent = round.note + ' ' + T('Вход трека B не публикуется, только хэш: ', 'Track B input is not published, only its hash: ') + round.input_sha256.slice(0, 12) + '.';
+    };
+    seg($('#ar-week'), weeks.map((w) => [w, w]), 'arWeek', renderArena);
+    seg($('#ar-variant'), variants.map((v) => [v, AR_VARIANTS()[v][0]]), 'arVariant', draw);
+    draw();
+  }
+
   /* ---------- method ---------- */
   function renderMethod() {
     const M = D.methodology;
@@ -570,7 +646,7 @@
     seg($('#metric-ctl'), METRICS(), 'metric', renderMatrix);
     seg($('#base-ctl'), BASES(), 'base', renderMatrix);
     seg($('#unit-ctl'), [['us', T('мкс', 'µs')], ['ms', T('мс', 'ms')]], 'unit', () => { store.set('latencyUnit', state.unit); renderAccTable(); });
-    renderMatrix(); renderRace(); renderAccTable(); renderRanks(); renderCatalog(); renderMethod();
+    renderMatrix(); renderRace(); renderAccTable(); renderRanks(); renderCatalog(); renderMethod(); renderArena();
   }
   async function boot() {
     setFormats(); applyStatic(); readPalette();
@@ -591,6 +667,7 @@
       $('#heroFacts').textContent = T('Не удалось загрузить данные (' + e.message + '). Обновите страницу.', 'Could not load the data (' + e.message + '). Reload the page.');
       return;
     }
+    try { const rr = await fetch('./data/rounds.json', { cache: 'no-cache' }); AR = rr.ok ? await rr.json() : null; } catch { AR = null; }
     renderData(); protocol();
     redrawStatic.push(() => renderRanks());
     let rt = 0; new ResizeObserver(() => { const h = $('#rankStage'); if (h._w && Math.abs(h.clientWidth - h._w) > 4) { clearTimeout(rt); rt = setTimeout(renderRanks, 150); } }).observe($('#rankStage'));
