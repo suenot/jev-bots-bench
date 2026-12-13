@@ -226,6 +226,39 @@ class RoundTests(unittest.TestCase):
         self.assertEqual(model["decisions"]["reasons"], {"late": 336})
 
 
+class CliTests(unittest.TestCase):
+    def test_settle_roundtrip_writes_hashed_record_and_journals(self):
+        from arena import cli
+        config = policy.load_config()
+        bars = {pair: synthetic_bars(START, i) for i, pair in enumerate(config["pairs"])}
+        series = {"cboe:VIX": [(f"2026-01-{d:02d}", 15.0 + d % 3) for d in range(1, 31)] + [(f"2026-02-{d:02d}", 16.0) for d in range(1, 12)]}
+        planned = rnd.plan_round(config, bars, series, START)
+        with tempfile.TemporaryDirectory() as tmp:
+            out, results = Path(tmp) / "state", Path(tmp) / "results"
+            out.mkdir()
+            cli.write_jsonl(out / "events.jsonl", planned["events"])
+            cli.write_json(out / "plan.json", planned["plan"])
+            cli.write_json(out / "market.json", planned["market"])
+            cli.write_json(out / "meta.json", {"round_id": planned["round_id"], "start_ts": START, "input_sha256": planned["input_sha256"],
+                                               "source": "legacy", "series_revisions": {"cboe:VIX": "r"}})
+            for model, p in (("modela", 0.9), ("modelb", 0.1)):
+                cli.write_jsonl(out / f"responses-{model}.jsonl", [
+                    {"id": e["id"], "prediction": "up" if p > 0.5 else "down", "probabilities": {"up": p, "down": 1 - p}, "latency_ms": 3.0}
+                    for e in planned["events"]])
+            cli.write_jsonl(out / "responses-partial.jsonl", [{"id": planned["events"][0]["id"], "prediction": "up"}])  # incomplete: skipped
+            cli.write_jsonl(out / "responses-modela.s0.jsonl", [])  # shard part: ignored
+            cli.main(["settle", "--out", str(out), "--results", str(results), "--mode", "replay"])
+            record = json.loads((results / "2026-W07.json").read_text())
+            self.assertEqual(sorted(m["id"] for m in record["models"]), ["modela", "modelb"])
+            self.assertEqual(record["mode"], "replay")
+            self.assertIn("Diagnostic only", record["note"])
+            digest = record.pop("sha256")
+            self.assertEqual(digest, rnd.record_hash(record))
+            self.assertEqual(set(record["journal_sha256"]), {"modela", "modelb"})
+            self.assertTrue((results / "2026-W07.journals" / "modela.jsonl.gz").is_file())
+            self.assertEqual(len(record["baselines"]), 4)
+
+
 FAKE_ADAPTER = """
 import json, sys
 for line in sys.stdin:
