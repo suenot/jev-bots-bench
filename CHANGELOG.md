@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `arena/strategy_pack.py` and `arena/strategy_agent.py`: a general LLM (tested with Claude Sonnet 5.5 through OpenRouter) trades the arena with the Control Panel strategy cards in a cached prompt (82 cards, 67 thousand characters, page references and source names removed; the pack hash is printed) and the FULL state of nine anonymous instruments per request, one request per decision hour. Answers become the usual response rows, so `arena settle` treats it like any other model. First run on 2026-W07 and W08 FULL cost about 5 USD: with "flat unless a card applies" in the prompt it answered flat in 1511 of 1512 and 1512 of 1512 decisions (-0.08% and 0.00%), so it is a flat clone, not a result; not published.
+
 ## [0.13.1] - 2026-12-13
 
 ### Added
