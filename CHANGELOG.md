@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-13
+
+### Fixed
+
+- `data/rounds.json` was missing on the live site (404): the Cloudflare asset allowlist `site/.assetsignore` did not list it, so the weekly arena section stayed hidden. Now listed.
+
 ## [0.12.0] - 2026-12-13
 
 ### Added
