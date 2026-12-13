@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-13
+
+### Added
+
+- 17 catalog entries from the awesome-jev lists, all pending (not run), each pinned by source commit and Hugging Face revision: Mica v0.5 4B, Decider 4B, Jev-Style 0.8B Decision v3, OpenJev 4B, SelfJev 4B, RSI-Jev 0.8B and 2B, Deem 4B, Karar 4B, Decision 1.0 Lux 9B, AutoTrust Decider Mini 9B and Pro 27B, Bonsai-JEV, WaterSheep, Ru-Jev, and the hosted Cloudflare Clef 27B and TypeSafe Jev (OpenRouter). The catalog on the site now lists 34 models; the card of each says why it has not run yet (size for the RX 580, license, text-only input). Domain models (logs, medical, cyber, driving, audio) and keyword-stuffed "JEV-27B-Desktop" repositories were left out. Research note: jev-bots `research/NEW-OPEN-MODELS-2026-12.md`.
+- `arena/models.json` entry `jevk5` for the RX 580 (llama.cpp Vulkan server) and `arena/extra-pins.json` for adapters that never ran in the weekly benchmark.
+
+### Changed
+
+- The benchmark test no longer hardcodes the number of catalog entries.
+
 ## [0.8.1] - 2026-12-13
 
 ### Added

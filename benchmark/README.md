@@ -1,6 +1,6 @@
 # Reproducible weekly decision benchmark
 
-This directory contains the benchmark code and an inventory of 16 pinned open decision engines plus the hosted Kairos API. `../results/summary.json` is the small public aggregate contract. Its `running` status means the campaign is still in progress; inspect each model's status and measured rows. Never interpret a pending model as a zero-return strategy.
+This directory contains the benchmark code and an inventory of 31 pinned open decision engines and models plus three hosted APIs (Kairos, Clef, Jev); 17 entries were added 2026-12-13 as pending, not run. `../results/summary.json` is the small public aggregate contract. Its `running` status means the campaign is still in progress; inspect each model's status and measured rows. Never interpret a pending model as a zero-return strategy.
 
 ## Market data and protocol
 

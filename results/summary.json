@@ -726,13 +726,13 @@
     "decision_schedule": "Monday 00:00 UTC, nonoverlapping 7-day intervals",
     "drawdown_sampling": "weekly exit equity marks; intraweek excursions not measured",
     "features": "28 complete UTC daily candles ending Sunday 23:59 UTC",
-    "fee_bps_per_side": 5.0,
+    "fee_bps_per_side": 5,
     "fills": "open of Monday 01:00 UTC minute; exit at next Monday 01:00 UTC",
     "market": "legacy Binance USDT perpetual futures candle proxy; funding and spread unavailable",
     "max_model_latency_ms": 3600000,
     "policy": "long/cash target weight in [0,1]; independent pair portfolios; reset at year boundaries for yearly rows",
     "simultaneous_request_rule": "sum of every rolling group of up to the number of scored pairs must fit within one hour under serial execution",
-    "slippage_bps_per_side": 4.0
+    "slippage_bps_per_side": 4
   },
   "models": [
     {
@@ -895,12 +895,175 @@
       "reason": null,
       "source_url": "https://www.dmind.ai/docs/kairos/api-reference",
       "status": "measured"
+    },
+    {
+      "id": "mica_4b",
+      "name": "Mica v0.5 4B",
+      "source_url": "https://github.com/akivet/Mica",
+      "source_sha": "36fac169959ac5a397cba3f4e087fafaa046123a",
+      "weights_url": "https://huggingface.co/sky7350/Mica-v0.5-4B",
+      "weights_sha": "f87da85ba6f53c0a67c8b9407a03d2b18274c24a",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, Qwen3.5-4B base, GGUF (IQ4_XS, Q8_0) fits the RX 580."
+    },
+    {
+      "id": "decider_4b",
+      "name": "Decider 4B",
+      "source_url": "https://huggingface.co/Mapika/decider-4b",
+      "weights_url": "https://huggingface.co/Mapika/decider-4b",
+      "weights_sha": "585473dec4fa93f0325c2bf02dda7273b61f44c1",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, Qwen3.5-4B-Base; no source repository pinned, weights only."
+    },
+    {
+      "id": "jev_style_08b",
+      "name": "Jev-Style 0.8B Decision v3",
+      "source_url": "https://github.com/lawrence3699/jev-style",
+      "source_sha": "f4708785250788f4afd99e43ce77934f2fc7e2f7",
+      "weights_url": "https://huggingface.co/chaoliangUNSW/Jev-Style-0.8B-Decision-v3-GGUF",
+      "weights_sha": "0afb4d7b29dbcffd0ca7d3b6c37fac56430b0b99",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 0.8B, GGUF (Q4_K_M, Q8_0), local server in the source repo."
+    },
+    {
+      "id": "openjev_4b",
+      "name": "OpenJev 4B",
+      "source_url": "https://github.com/ejhshen/OpenJev",
+      "source_sha": "0a651ed670ce38ff9908285b4396d3b8d5eabe29",
+      "weights_url": "https://huggingface.co/shenjunhao/OpenJev-4B",
+      "weights_sha": "c02e46226549a64cc814716ad3b8e658ed977330",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. MIT, open reproduction on Qwen3.5-4B."
+    },
+    {
+      "id": "selfjev_4b",
+      "name": "SelfJev 4B",
+      "source_url": "https://github.com/jwuthri-cloud/SelfJev",
+      "source_sha": "c4699d80770e6cf7b0e0ae02d8cd21e1f77f366d",
+      "weights_url": "https://huggingface.co/Jwuthrich/selfjev-4b",
+      "weights_sha": "88a83457ef9324f1f0d556a453396f3c43cc4bb9",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0 code; the weights card states no license."
+    },
+    {
+      "id": "rsi_jev_08b",
+      "name": "RSI-Jev v1.0 0.8B",
+      "source_url": "https://github.com/Shanghua-Gao/RSI-Jev",
+      "source_sha": "b037b474de04461238685fb46f8d42505a2b4330",
+      "weights_url": "https://huggingface.co/shgao/rsi-jev-v1.0-qwen3.5-0.8b",
+      "weights_sha": "f9248caceb89caf2e6c968ea33bf0d6eb7f957b0",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, Qwen3.5-0.8B-Base, trained by a self-improving agent loop."
+    },
+    {
+      "id": "rsi_jev_2b",
+      "name": "RSI-Jev v3.0 2B",
+      "source_url": "https://github.com/Shanghua-Gao/RSI-Jev",
+      "source_sha": "b037b474de04461238685fb46f8d42505a2b4330",
+      "weights_url": "https://huggingface.co/shgao/rsi-jev-v3.0-qwen3.5-2b",
+      "weights_sha": "c778b68dd5c20e67ac7ca8d8ef1f9a1258a687a5",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, Qwen3.5-2B-Base; later v4.0 is a vision model."
+    },
+    {
+      "id": "deem_4b",
+      "name": "Deem 4B",
+      "source_url": "https://github.com/mertkayacs/jevalt",
+      "source_sha": "a58bf70fc6d68ad585bf623fc3266c68191000c2",
+      "weights_url": "https://huggingface.co/eschatialabs/Deem-4B",
+      "weights_sha": "c24e4771a90de5206131b14124e08f17eca3e29a",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 4B decision model (English, Turkish, German family)."
+    },
+    {
+      "id": "karar_4b",
+      "name": "Karar 4B",
+      "source_url": "https://github.com/mertkayacs/jevalt",
+      "source_sha": "a58bf70fc6d68ad585bf623fc3266c68191000c2",
+      "weights_url": "https://huggingface.co/eschatialabs/Karar-4B",
+      "weights_sha": "c134f4bee8cf55da2f990487d2776eb828fdb8c6",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 4B decision model of the same family."
+    },
+    {
+      "id": "decision_lux_9b",
+      "name": "Decision 1.0 Lux 9B",
+      "source_url": "https://github.com/FuturixAI-and-Quantum-Works/carve-jev",
+      "source_sha": "96817e9acc43d24b81a0b900c9978458119b28d1",
+      "weights_url": "https://huggingface.co/vllm-sr/Decision-1.0-Lux-9B",
+      "weights_sha": "95bcd72d2ea1d30ac09eb433f71cb4a128ed8261",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Weights Apache-2.0; the source repo has no license file. 9B Q4 needs about 5.5 GB of the RX 580."
+    },
+    {
+      "id": "autotrust_decider_9b",
+      "name": "AutoTrust Decider Mini 9B",
+      "source_url": "https://github.com/DakePeng/Bonsai-JEV",
+      "source_sha": "a373cb355923ada19a57228a7a5609ca84ddecd2",
+      "weights_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B",
+      "weights_sha": "7ac669b8fb476ba926491e3d1c39f9330d68dbed",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 9B, general text and vision."
+    },
+    {
+      "id": "autotrust_decider_27b",
+      "name": "AutoTrust Decider Pro 27B",
+      "source_url": "https://github.com/DakePeng/Bonsai-JEV",
+      "source_sha": "a373cb355923ada19a57228a7a5609ca84ddecd2",
+      "weights_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-27B",
+      "weights_sha": "14b425269ed24452e0a5ad5a8f3e51d139647a88",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 27B: too large for the RX 580 8 GB, needs a CPU run or another host."
+    },
+    {
+      "id": "bonsai_jev",
+      "name": "Bonsai-JEV",
+      "source_url": "https://github.com/DakePeng/Bonsai-JEV",
+      "source_sha": "a373cb355923ada19a57228a7a5609ca84ddecd2",
+      "weights_url": "https://huggingface.co/dakebakery/Bonsai-JEV",
+      "weights_sha": "24ad488ce67acc8f2c274817fb704571f8ff5eae",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 27B-class vision-language decision model compressed for 8 GB devices; its text-only input path is unchecked."
+    },
+    {
+      "id": "watersheep",
+      "name": "WaterSheep",
+      "source_url": "https://github.com/SamratDuttaOfficial/WaterSheep",
+      "source_sha": "0c93f2d608bb4b870e34f7a9ea05daa19b3dc363",
+      "weights_url": "https://huggingface.co/samratduttaofficial/WaterSheep",
+      "weights_sha": "236de6496b530d37e36a8ac63ff8412e92940f6e",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Apache-2.0, 0.2B ModernBERT encoder with a Jev-compatible API."
+    },
+    {
+      "id": "ru_jev",
+      "name": "Ru-Jev",
+      "source_url": "https://github.com/beskvladimir-create/ru-jev",
+      "source_sha": "6dc3c2d2d5597b7de8e60d78ee6c4d063385fcce",
+      "weights_url": "https://huggingface.co/besktech/ru-jev",
+      "weights_sha": "526577b4d3643b6c4796f753d76b8a197d7868b7",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. MIT, 0.3B Russian typed-decision encoder; the market state is English, so expect a weak fit."
+    },
+    {
+      "id": "clef",
+      "name": "Cloudflare Clef 27B",
+      "source_url": "https://developers.cloudflare.com/workers-ai/models/clef/",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Hosted on Workers AI as @cf/cloudflare/clef ($0.24 per million input tokens, no output charge); the provider does not publish a serving revision. A round is about 0.6M input tokens, so a run needs a decision on the Workers AI free-tier budget."
+    },
+    {
+      "id": "typesafe_jev",
+      "name": "TypeSafe Jev (OpenRouter)",
+      "source_url": "https://openrouter.ai/~typesafe/jev-latest",
+      "status": "pending",
+      "reason": "Added 2026-12-13 from the awesome-jev lists; not run yet. Hosted: the original Jev (1.14 as ~typesafe/jev-latest) on OpenRouter, billed at the price of the model that serves the request; the provider does not publish a serving revision."
     }
   ],
   "provenance": {
     "event_count": 1382,
     "measured_model_count": 4,
-    "model_count": 17
+    "model_count": 34
   },
   "runs": [
     {
@@ -2022,7 +2185,7 @@
       "trade_count": 2
     },
     {
-      "accuracy": 0.0,
+      "accuracy": 0,
       "brier": 0.3860222696201196,
       "latency_ms_p50": 6476.157,
       "latency_ms_p95": 9196.309,
@@ -3088,7 +3251,7 @@
       "trade_count": 26
     },
     {
-      "accuracy": 0.0,
+      "accuracy": 0,
       "brier": 0.28750778604757965,
       "latency_ms_p50": 707.782,
       "latency_ms_p95": 1011.713,
