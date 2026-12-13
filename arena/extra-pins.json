@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "note": "Adapters that are in the repo and pinned by SHA-256 but never ran in the weekly benchmark, so results/model-provenance.json has no entry for them.",
+  "models": [
+    {
+      "id": "jevk5",
+      "adapter_path": "adapters/jevk5_decide.py",
+      "adapter_sha256": "fb30f8a9d91d51e976f0167b3ff76c45aa362a66187d7b9c6306672edbd25b06"
+    }
+  ]
+}

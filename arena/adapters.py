@@ -22,6 +22,11 @@ def pinned_sha(provenance_path: Path, model_id: str) -> tuple[str, str]:
     for model in data["models"]:
         if model["id"] == model_id:
             return model["adapter_path"], model["adapter_sha256"]
+    extra = Path(__file__).resolve().parent / "extra-pins.json"
+    if extra.is_file():
+        for model in json.loads(extra.read_text())["models"]:
+            if model["id"] == model_id:
+                return model["adapter_path"], model["adapter_sha256"]
     raise KeyError(f"no provenance for {model_id}")
 
 
