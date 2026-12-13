@@ -23,7 +23,7 @@
       "kind": "local-cpu",
       "runtime": "python",
       "venv": ".venv-gliner",
-      "shards": 3,
+      "shards": 4,
       "timeout_seconds": 300,
       "env": {
         "GLINER_MODEL_PATH": "models/gliner25",
