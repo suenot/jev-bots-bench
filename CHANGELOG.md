@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-13
+
+### Added
+
+- Track B on 2026-W07, replay: six model inputs (D derivatives, S1 rule panel, S2 intraday structure, S3 swing structure, SALL all three strategy sources, FULL everything with news) settled for GPT-6 Luna Decisions and Microsoft Decision 1.1, 12 runs through the OpenRouter Decisions API. They appear in the arena section as the "what the model sees" switch. Result: no variant lifts hourly accuracy above 50% (range 48.2 to 50.7%) and every run stays below flat; the extra data does not help these two models on this week. The news block is empty for most coins, the rule panel is mostly "0 of 0".
+
+### Fixed
+
+- Russian title of the arena section showed raw HTML.
+
 ## [0.12.1] - 2026-12-13
 
 ### Fixed
