@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `arena/state_b.py`: model-facing text blocks of track B (derivatives, intraday and swing structure of the Control Panel smart-money sources, rule panel of the daily source, news) and the variants A, D, S1, S2, S3, SALL, N, FULL. Not wired into `prepare` yet; 6 tests.
+
 ## [0.11.0] - 2026-12-13
 
 ### Added
