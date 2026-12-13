@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-14
+
+### Added
+
+- Variant N (news) on 2026-W07 and W08 with real headlines from the new news-warehouse-crypto service (GDELT history, about 2,800 distinct headlines with a coin tag, up to three per coin from the last 6 hours, 50% of events have at least one) for Kairos, GPT-6 Luna Decisions and Microsoft Decision 1.1. `load_headlines` reads an export of that service (`news/headlines.jsonl`, first-seen seconds and coin tags) before the Telegram archive.
+- Result: news does not change the picture. Kairos, the model built around news, goes from -13.82% to -11.19% (W07) and -13.36% to -13.02% (W08), hourly accuracy 49.8% to 51.3% and 51.3% to 52.1%; the two others move by up to 1.5 points in either direction. All stay below flat. Kairos is trained for a news item and a seven-day horizon, so an hourly decision on a headline digest is outside what it was made for.
+
 ### Added
 
 - `arena/strategy_pack.py` and `arena/strategy_agent.py`: a general LLM (tested with Claude Sonnet 5.5 through OpenRouter) trades the arena with the Control Panel strategy cards in a cached prompt (82 cards, 67 thousand characters, page references and source names removed; the pack hash is printed) and the FULL state of nine anonymous instruments per request, one request per decision hour. Answers become the usual response rows, so `arena settle` treats it like any other model. First run on 2026-W07 and W08 FULL cost about 5 USD: with "flat unless a card applies" in the prompt it answered flat in 1511 of 1512 and 1512 of 1512 decisions (-0.08% and 0.00%), so it is a flat clone, not a result; not published.

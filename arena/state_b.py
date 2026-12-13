@@ -179,6 +179,10 @@ COIN_PATTERNS = {"BTCUSDT": r"\b(btc|bitcoin)\b", "ETHUSDT": r"\b(eth|ethereum)\
 def load_headlines(news_dir: Path) -> list[dict]:
     """Messages of the Telegram archive of News Warehouse: channels only (groups are chat noise), sorted by time."""
     news_dir = Path(news_dir)
+    exported = news_dir / "headlines.jsonl"
+    if exported.exists():  # export of news-warehouse-crypto: {"ts": first_seen seconds, "text", "coins"}
+        rows = [json.loads(line) for line in exported.read_text().splitlines() if line.strip()]
+        return sorted(rows, key=lambda r: r["ts"])
     chats = {str(c["id"]): c for c in json.loads((news_dir / "chats.json").read_text())}
     rows = []
     for path in sorted(news_dir.glob("2026-*.jsonl")):
@@ -192,5 +196,7 @@ def load_headlines(news_dir: Path) -> list[dict]:
 
 def headlines_for(rows: list[dict], pair: str, decision_ts: int, hours: int = 6) -> list[str]:
     rx = re.compile(COIN_PATTERNS[pair], re.I)
-    picked = [r["text"] for r in rows if decision_ts - hours * HOUR < r["ts"] <= decision_ts and rx.search(r["text"])]
+    ticker = pair[:-4]
+    picked = [r["text"] for r in rows if decision_ts - hours * HOUR < r["ts"] <= decision_ts
+              and (ticker in r["coins"] if "coins" in r else rx.search(r["text"]))]
     return picked[-3:]
