@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-13
+
+### Added
+
+- JevK5 (4B, Q4_K_M, llama.cpp Vulkan on the RX 580 of server1) in both replay rounds, 2026-W07 and 2026-W08: -8.67% and -9.46%, below flat in both; the rounds are settled again with seven models.
+
 ## [0.13.0] - 2026-12-13
 
 ### Added
