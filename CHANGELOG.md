@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Hourly arena engine (`arena/`, config version 2): Warehouse hourly bars, the model state text, a round planner that gives models only opaque ids and text, the long / short / flat policy with per-model margins, a paper simulator (fee and slippage per side, a long-to-short switch pays two units) with four baselines, hourly variants of the pinned adapters (SHA-256 checked), an invoker that turns a failed event into a flat answer and resumes after a stop, the `prepare`, `invoke` and `settle` commands and 33 offline tests.
 - Weekly arena groundwork (`arena/`): frozen config (nine USDT pairs, 100,000 USD start split into equal slots, long / short / flat, fees as in the benchmark), the decision policy that maps an adapter answer to an action, and `calibrate.py`, which freezes a flat margin per model from its published historical answers so models with different confidence scales go flat about equally often. Adapter errors and late answers are flat; latency is in microseconds. No live runs yet.
 
 ### Changed

@@ -50,6 +50,25 @@ still being implemented. Those adapters use the same fixed market question and
 have not been fitted or selected using their own trading outcomes, but the
 campaign should not be described as a blind preregistered model contest.
 
+## Weekly arena (paper trading)
+
+[`arena/`](arena/) runs the models in weekly rounds: every Monday 00:00 UTC each model starts with 100,000 USD split into equal slots over nine USDT coins and answers once an hour per coin: long, short or flat. Answers become paper positions at the next hour's open, the last position closes at the next Monday open, and the round result is written once with its SHA-256. No real orders.
+
+- [`arena/config.json`](arena/config.json): the frozen rules (config version 2). A change is a new version from the next Monday.
+- `arena/data.py`, `state.py`, `rnd.py`: hourly bars from Warehouse minute candles, the model text (hourly returns and daily context, the coin is never named), the round planner and the settlement.
+- `arena/policy.py`, `sim.py`: answer to action with a per-model flat margin, and the paper simulator with fees and slippage per side. Baselines: hold, flat, 24-hour momentum, seeded random.
+- `arena/adapters.py`: the hourly variant of each pinned weekly adapter, written after a SHA-256 check of the pin.
+- [`results/rounds/`](results/rounds/): one record per round and its decision journals.
+
+```sh
+python3 -m arena prepare --week 2026-02-09 --out STATE/2026-W07   # server1: needs pyarrow and the Warehouse mount
+python3 -m arena invoke --out STATE/2026-W07 --models laya,nico_open_jev,gliner25
+python3 -m arena settle --out STATE/2026-W07 --mode replay        # standard library only
+python3 -m unittest discover -s arena/tests -t .
+```
+
+Rounds on historical data are marked `replay` and are diagnostic: a model may have seen those dates in training. The plan and the open points are in `control-panel/docs/JEV-WEEKLY-ARENA.md`.
+
 ## Repeat a run
 
 ```sh
