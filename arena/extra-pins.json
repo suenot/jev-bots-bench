@@ -6,6 +6,16 @@
       "id": "jevk5",
       "adapter_path": "adapters/jevk5_decide.py",
       "adapter_sha256": "fb30f8a9d91d51e976f0167b3ff76c45aa362a66187d7b9c6306672edbd25b06"
+    },
+    {
+      "id": "gpt_6_luna_decisions",
+      "adapter_path": "adapters/openrouter_decide.py",
+      "adapter_sha256": "211182eca41797bb17aa5152ece6b66d05924b23a3601172cd72fc010192ba4c"
+    },
+    {
+      "id": "microsoft_decision_1_1",
+      "adapter_path": "adapters/openrouter_decide.py",
+      "adapter_sha256": "211182eca41797bb17aa5152ece6b66d05924b23a3601172cd72fc010192ba4c"
     }
   ]
 }

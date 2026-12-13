@@ -69,6 +69,32 @@
       "env": {
         "JEVK5_SERVER_URL": "http://127.0.0.1:8081"
       }
+    },
+    {
+      "id": "gpt_6_luna_decisions",
+      "kind": "api",
+      "runtime": "python-isolated",
+      "shards": 4,
+      "timeout_seconds": 120,
+      "env_required": [
+        "OPENROUTER_API_KEY"
+      ],
+      "env": {
+        "OPENROUTER_DECISIONS_MODEL": "openai/gpt-6-luna-decisions"
+      }
+    },
+    {
+      "id": "microsoft_decision_1_1",
+      "kind": "api",
+      "runtime": "python-isolated",
+      "shards": 4,
+      "timeout_seconds": 120,
+      "env_required": [
+        "OPENROUTER_API_KEY"
+      ],
+      "env": {
+        "OPENROUTER_DECISIONS_MODEL": "microsoft/microsoft-decision-1.1"
+      }
     }
   ]
 }

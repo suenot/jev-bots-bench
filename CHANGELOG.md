@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-13
+
+### Added
+
+- `adapters/openrouter_decide.py`: one adapter for any decision model on the OpenRouter Decisions API (`POST /api/alpha/decisions`, slug from `OPENROUTER_DECISIONS_MODEL`). Arena entries `gpt_6_luna_decisions` (openai/gpt-6-luna-decisions) and `microsoft_decision_1_1` (microsoft/microsoft-decision-1.1), pinned in `arena/extra-pins.json`.
+- Both models ran on the replay rounds 2026-W07 and 2026-W08 (1512 decisions each, 0 errors, about 4 minutes a round, about 0.17 USD in total). JevK5 W07 is included too. Neither beats flat: W07 microsoft_decision_1_1 -6.38%, gpt_6_luna_decisions -10.24%; W08 -9.44% and -10.29%.
+
+### Changed
+
+- The catalog cards of the two models now point to OpenRouter (no OpenAI or Azure key needed).
+
 ## [0.10.0] - 2026-12-13
 
 ### Added

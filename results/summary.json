@@ -1062,16 +1062,16 @@
     {
       "id": "gpt_6_luna_decisions",
       "name": "OpenAI GPT-6 Luna Decisions",
-      "source_url": "https://developers.openai.com/api/docs/guides/decisions",
+      "source_url": "https://openrouter.ai/openai/gpt-6-luna-decisions",
       "status": "pending",
-      "reason": "Added 2026-12-13 at the owner request; not run yet. Hosted: OpenAI Decisions API (POST /v1/decisions, model gpt-6-luna) returns a choice with probabilities for options defined in advance, one call per decision. Listed at about $0.10 per million input tokens and no output charge, so both replay rounds cost about 0.12 USD, but it needs an OpenAI API key (none on file). The provider does not publish a serving revision."
+      "reason": "Added 2026-12-13 at the owner request. Hosted: OpenAI GPT-6 Luna Decisions through the OpenRouter Decisions API (openai/gpt-6-luna-decisions, POST /api/alpha/decisions), about $0.10 per million input tokens and no output charge, so both replay rounds cost about 0.11 USD. Run through OpenRouter, not through an OpenAI key. The provider does not publish a serving revision; the response reports a dated model name. Measured in the arena replay rounds 2026-W07 and 2026-W08 (diagnostic, not the weekly benchmark)."
     },
     {
       "id": "microsoft_decision_1_1",
       "name": "Microsoft Decision 1.1",
-      "source_url": "https://www.llmreference.com/model/microsoft-decision-1.1/microsoft-foundry",
+      "source_url": "https://openrouter.ai/microsoft/microsoft-decision-1.1",
       "status": "pending",
-      "reason": "Added 2026-12-13 at the owner request; not run yet. Hosted on Microsoft Foundry as Microsoft-Decision-1.1 (successor of Microsoft-Decision-1, scores predefined answer options, context about 32K tokens); aggregators list about $0.04 per million input tokens and no output charge, the Foundry rate card was not confirmed. It needs an Azure Foundry endpoint and key (none on file); no OpenRouter listing was found. The provider does not publish a serving revision."
+      "reason": "Added 2026-12-13 at the owner request. Hosted: Microsoft Decision 1.1 through the OpenRouter Decisions API (microsoft/microsoft-decision-1.1, POST /api/alpha/decisions), about $0.042 per million input tokens and no output charge, so both replay rounds cost about 0.05 USD. The provider does not publish a serving revision; the response reports a dated model name. Measured in the arena replay rounds 2026-W07 and 2026-W08 (diagnostic, not the weekly benchmark)."
     }
   ],
   "provenance": {
