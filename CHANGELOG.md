@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-13
+
+### Added
+
+- Two hosted decision APIs added to the catalog at the owner request, both pending (not run): OpenAI GPT-6 Luna Decisions (Decisions API, `POST /v1/decisions`, about $0.10 per million input tokens, so both replay rounds cost about 0.12 USD) and Microsoft Decision 1.1 (Microsoft Foundry, about $0.04 per million input tokens). Each card says why it has not run: OpenAI needs an API key and Foundry needs an Azure endpoint and key, neither is on file. The catalog on the site now lists 36 models.
+
 ## [0.9.0] - 2026-12-13
 
 ### Added
