@@ -14,6 +14,7 @@ import gzip
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 from datetime import datetime, timezone
@@ -91,7 +92,7 @@ def build_command(spec: dict, bench_root: Path, repo_root: Path) -> tuple:
         command = [sys.executable, "-I", "-S", str(adapter)]
     else:
         raise ValueError(f"unknown runtime {runtime}")
-    if spec.get("cpu_affinity"):
+    if spec.get("cpu_affinity") and shutil.which("taskset"):  # Linux only; other hosts run unpinned
         command = ["taskset", "-c", spec["cpu_affinity"]] + command
     env = {}
     for key, value in spec.get("env", {}).items():
