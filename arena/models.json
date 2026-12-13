@@ -58,6 +58,17 @@
         "KAIROS_API_KEY"
       ],
       "env": {}
+    },
+    {
+      "id": "jevk5",
+      "kind": "local-gpu",
+      "runtime": "python",
+      "venv": ".venv-jevk5",
+      "shards": 1,
+      "timeout_seconds": 300,
+      "env": {
+        "JEVK5_SERVER_URL": "http://127.0.0.1:8081"
+      }
     }
   ]
 }
