@@ -1,0 +1,10 @@
+{"api": {"cached_tokens": 0, "input_tokens": 364, "output_tokens": 363}, "id": "e000928", "latency_ms": 7872.31, "prediction": "up", "probabilities": {"down": 0.43, "up": 0.57}}
+{"api": {"cached_tokens": 0, "input_tokens": 443, "output_tokens": 2672}, "id": "e000929", "latency_ms": 13680.355, "prediction": "up", "probabilities": {"down": 0.45, "up": 0.55}}
+{"api": {"cached_tokens": 0, "input_tokens": 386, "output_tokens": 2114}, "id": "e000930", "latency_ms": 12020.673, "prediction": "down", "probabilities": {"down": 0.58, "up": 0.42}}
+{"api": {"cached_tokens": 0, "input_tokens": 443, "output_tokens": 3576}, "id": "e000931", "latency_ms": 12428.812, "prediction": "up", "probabilities": {"down": 0.45, "up": 0.55}}
+{"api": {"cached_tokens": 0, "input_tokens": 364, "output_tokens": 548}, "id": "e000937", "latency_ms": 11080.062, "prediction": "down", "probabilities": {"down": 0.58, "up": 0.42}}
+{"api": {"cached_tokens": 0, "input_tokens": 386, "output_tokens": 270}, "id": "e000938", "latency_ms": 3786.098, "prediction": "down", "probabilities": {"down": 0.58, "up": 0.42}}
+{"api": {"cached_tokens": 0, "input_tokens": 465, "output_tokens": 3132}, "id": "e000939", "latency_ms": 18859.989, "prediction": "down", "probabilities": {"down": 0.65, "up": 0.35}}
+{"api": {"cached_tokens": 0, "input_tokens": 386, "output_tokens": 1949}, "id": "e000941", "latency_ms": 12001.363, "prediction": "down", "probabilities": {"down": 0.72, "up": 0.28}}
+{"api": {"cached_tokens": 0, "input_tokens": 386, "output_tokens": 2296}, "id": "e000943", "latency_ms": 13959.041, "prediction": "down", "probabilities": {"down": 0.65, "up": 0.35}}
+{"api": {"cached_tokens": 0, "input_tokens": 465, "output_tokens": 3438}, "id": "e000944", "latency_ms": 23366.901, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}

@@ -1,0 +1,9 @@
+{
+  "rows": 1381,
+  "ids_total": 1381,
+  "missing_ids_sample": [],
+  "demo_window_ids": 455,
+  "demo_window_missing": 0,
+  "max_text_len": 772,
+  "notes": "Cboe sessions < asof date; FRED DGS10 values < previous weekday of asof; FRED holidays not modelled; CP-09 on last 400 sessions."
+}

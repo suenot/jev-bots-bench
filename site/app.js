@@ -667,12 +667,63 @@
       $('#heroFacts').textContent = T('Не удалось загрузить данные (' + e.message + '). Обновите страницу.', 'Could not load the data (' + e.message + '). Reload the page.');
       return;
     }
+    try { const r2 = await fetch('./data/v2.json', { cache: 'no-cache' }); V2D = r2.ok ? await r2.json() : null; } catch { V2D = null; }
     try { const rr = await fetch('./data/rounds.json', { cache: 'no-cache' }); AR = rr.ok ? await rr.json() : null; } catch { AR = null; }
-    renderData(); protocol();
+    renderData(); protocol(); renderLayers();
     redrawStatic.push(() => renderRanks());
     let rt = 0; new ResizeObserver(() => { const h = $('#rankStage'); if (h._w && Math.abs(h.clientWidth - h._w) > 4) { clearTimeout(rt); rt = setTimeout(renderRanks, 150); } }).observe($('#rankStage'));
     fetch('./version.txt').then((r) => r.ok ? r.text() : '').then((v) => { if (v) $('#version').textContent = 'v' + v.trim(); }).catch(() => {});
     window.ScrollTrigger && ScrollTrigger.refresh();
+  }
+
+  /* ---------- layered benchmark v2 ---------- */
+  let V2D = null;
+  const V2_MODELS = { sonnet55: 'Sonnet 5.5', haiku55: 'Haiku 5.5' };
+  const V2_VARIANTS = () => ({
+    V0: T('28 дневных доходностей (как в первом тесте)', '28 daily returns (as in the first test)'),
+    V1: T('+ свечи 1ч, 4ч, 1д, 1н', '+ 1h, 4h, 1d, 1w candles'),
+    V2: T('+ макро: SPX, VIX, VVIX, 10Y, правило CP-09', '+ macro: SPX, VIX, VVIX, 10Y, rule CP-09'),
+    V3: T('+ заголовки новостей за 7 дней', '+ headlines of the last 7 days'),
+    V4: T('+ карточки стратегий Control Panel', '+ Control Panel strategy cards'),
+  });
+  function renderLayers() {
+    const sec = $('#layers');
+    if (!V2D || !V2D.panels || !Object.keys(V2D.panels).length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const nav = $('#nav-layers'); nav.hidden = false; nav.textContent = T('Слои данных', 'Data layers');
+    $('#ly-kicker').textContent = T('06 / слои данных', '06 / data layers');
+    $('#ly-title').innerHTML = T('Что дают модели <span class="accent">дополнительные данные.</span>', 'What extra data <span class="accent">gives a model.</span>');
+    $('#ly-lead').textContent = T(
+      'Те же решения и те же исходы, что в первом тесте, но модель видит больше: свечи на нескольких таймфреймах, макро-контекст, новости и карточки стратегий. Слои включаются по одному, поэтому видно вклад каждого. Выборка: последние недели истории, девять пар. Доверительные интервалы считаются по неделям целиком.',
+      'The same decisions and outcomes as in the first test, but the model sees more: candles on several timeframes, macro context, news and strategy cards. Layers are switched on one at a time, so each contribution is visible. The sample: the most recent weeks of the history, nine pairs. Confidence intervals resample whole weeks.');
+    const labels = V2_VARIANTS();
+    const host = $('#ly-panels'); host.replaceChildren();
+    for (const [pk, P] of Object.entries(V2D.panels)) {
+    const rows = Object.entries(P.contenders).map(([name, m]) => {
+      const base = name.startsWith('baseline:');
+      const [id, variant] = base ? [name.slice(9), ''] : name.split(/-(?=V\d$)/);
+      const title = base ? ({ always_up: T('Всегда покупать', 'Always long'), cash: T('Всегда в кэше', 'Always cash'), momentum_7d: T('Моментум 7 дней', '7-day momentum'), reversal_7d: T('Разворот 7 дней', '7-day reversal') }[id] || id) : (V2_MODELS[id] || id);
+      return { name, base, title, sub: base ? T('базовое правило', 'baseline') : (labels[variant] || variant), m, variant };
+    }).sort((a, b) => b.m.accuracy - a.m.accuracy);
+    const pc = (x) => (x * 100).toFixed(1) + '%';
+    const head = el('thead', {}, el('tr', {}, ...[T('Участник', 'Contender'), T('Точность', 'Accuracy'), T('95% интервал', '95% interval'), T('Brier', 'Brier'), T('Доходность, средняя по парам', 'Return, mean over pairs'), T('Точность минус "всегда покупать"', 'Accuracy minus "always long"')].map((s) => el('th', { text: s }))));
+    const body = el('tbody', {}, ...rows.map((r) => {
+      const d = r.m.accuracy_minus_always_up_ci95;
+      const sig = d && (d[0] > 0 || d[1] < 0);
+      return el('tr', { class: r.base ? 'base' : '' },
+        el('th', { class: 'rowhead' }, el('span', { class: 'name', text: r.title }), el('span', { class: 'sub', text: r.sub })),
+        el('td', {}, el('span', { class: 'v', text: pc(r.m.accuracy) })),
+        el('td', {}, el('span', { class: 'mono dim', text: '[' + pc(r.m.accuracy_ci95[0]) + ', ' + pc(r.m.accuracy_ci95[1]) + ']' })),
+        el('td', {}, el('span', { class: 'v', text: r.m.brier.toFixed(4) })),
+        el('td', {}, el('span', { class: 'v ' + (r.m.return_pct_mean_pair > 0 ? 'pos' : r.m.return_pct_mean_pair < 0 ? 'neg' : ''), text: signed(r.m.return_pct_mean_pair, f2) + '%' })),
+        el('td', {}, d ? el('span', { class: 'mono ' + (sig ? (d[0] > 0 ? 'pos' : 'neg') : 'dim'), text: '[' + signed(d[0] * 100, f2) + ', ' + signed(d[1] * 100, f2) + '] ' + T('п.п.', 'pp') }) : el('span', { class: 'mono dim', text: '-' })));
+    }));
+    const tbl = el('table', { class: 'matrix ar-table' }, head, body);
+    host.append(el('h3', { class: 'ly-h', text: P.title + ' · ' + P.decisions + ' ' + T('решений', 'decisions') + ', ' + P.weeks + ' ' + T('недель', 'weeks') }), el('div', { class: 'matrix-scroll' }, tbl));
+    }
+    $('#ly-note').textContent = T(
+      'Разница реальна, только если интервал разницы не содержит ноль. Выбор "всегда в кэше" равен ответу "вниз" на каждой неделе. Цены и входы заморожены до запуска моделей; прогоны через OpenRouter, температура 0.',
+      'A difference is real only when the interval of the difference excludes zero. "Always cash" is the answer "down" every week. Inputs were frozen before the model runs; runs go through OpenRouter at temperature 0.');
   }
   boot();
 })();

@@ -1,0 +1,13 @@
+{"api": {"cached_tokens": 0, "input_tokens": 1034, "output_tokens": 3451}, "id": "e000928", "latency_ms": 18801.591, "prediction": "up", "probabilities": {"down": 0.43, "up": 0.57}}
+{"api": {"cached_tokens": 0, "input_tokens": 1034, "output_tokens": 1879}, "id": "e000929", "latency_ms": 11984.456, "prediction": "up", "probabilities": {"down": 0.42, "up": 0.58}}
+{"api": {"cached_tokens": 0, "input_tokens": 1091, "output_tokens": 2388}, "id": "e000931", "latency_ms": 13383.064, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 256, "input_tokens": 1091, "output_tokens": 3568}, "id": "e000932", "latency_ms": 15859.549, "prediction": "up", "probabilities": {"down": 0.42, "up": 0.58}}
+{"api": {"cached_tokens": 256, "input_tokens": 1091, "output_tokens": 2950}, "id": "e000933", "latency_ms": 14135.709, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 256, "input_tokens": 1113, "output_tokens": 3404}, "id": "e000934", "latency_ms": 25342.96, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 0, "input_tokens": 1012, "output_tokens": 394}, "id": "e000935", "latency_ms": 6701.866, "prediction": "up", "probabilities": {"down": 0.45, "up": 0.55}}
+{"api": {"cached_tokens": 0, "input_tokens": 1034, "output_tokens": 1778}, "id": "e000936", "latency_ms": 10422.396, "prediction": "down", "probabilities": {"down": 0.6, "up": 0.4}}
+{"api": {"cached_tokens": 0, "input_tokens": 1020, "output_tokens": 1228}, "id": "e000937", "latency_ms": 7994.146, "prediction": "up", "probabilities": {"down": 0.45, "up": 0.55}}
+{"api": {"cached_tokens": 0, "input_tokens": 998, "output_tokens": 814}, "id": "e000938", "latency_ms": 16029.958, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 0, "input_tokens": 1020, "output_tokens": 258}, "id": "e000939", "latency_ms": 2484.953, "prediction": "down", "probabilities": {"down": 0.7, "up": 0.3}}
+{"api": {"cached_tokens": 0, "input_tokens": 1020, "output_tokens": 1755}, "id": "e000940", "latency_ms": 10590.375, "prediction": "down", "probabilities": {"down": 0.6, "up": 0.4}}
+{"api": {"cached_tokens": 0, "input_tokens": 998, "output_tokens": 344}, "id": "e000941", "latency_ms": 7358.948, "prediction": "down", "probabilities": {"down": 0.75, "up": 0.25}}

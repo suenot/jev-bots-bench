@@ -71,6 +71,7 @@ c85 -41 130 -109 157 -240 8 -37 13 -68 12 -69 -1 -2 -48 19 -103 46 -121 59
     <a href="#matrix" data-i18n="nav.matrix">Results</a>
     <a href="#accuracy" data-i18n="nav.accuracy">Accuracy</a>
     <a href="#arena" data-i18n="nav.arena">Weekly arena</a>
+    <a href="#layers" id="nav-layers" hidden></a>
     <a href="#catalog" data-i18n="nav.catalog">Models</a>
     <a href="#method" data-i18n="nav.method">Method</a>
     <a href="https://github.com/suenot/jev-bots-bench" rel="noopener">GitHub</a>
@@ -166,6 +167,16 @@ c85 -41 130 -109 157 -240 8 -37 13 -68 12 -69 -1 -2 -48 19 -103 46 -121 59
         <figure class="ar-chart"><svg id="ar-curves" viewBox="0 0 640 320" role="img" data-i18n-aria="ar.curves" aria-label="Account value over the week"></svg><figcaption class="mono dim small" id="ar-legend"></figcaption></figure>
       </div>
       <p class="note mono" id="ar-note"></p>
+    </div>
+  </section>
+
+  <section class="arena layers" id="layers" hidden>
+    <div class="wrap wide">
+      <p class="kicker mono" id="ly-kicker"></p>
+      <h2 class="h-big" id="ly-title"></h2>
+      <p class="body narrow" id="ly-lead"></p>
+      <div id="ly-panels"></div>
+      <p class="note mono" id="ly-note"></p>
     </div>
   </section>
 

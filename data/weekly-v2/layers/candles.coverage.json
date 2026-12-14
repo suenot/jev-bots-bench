@@ -1,0 +1,13 @@
+{
+ "rows": 1380,
+ "ids_total": 1381,
+ "missing_ids_sample": [
+  "e001315"
+ ],
+ "notes": {
+  "missing_total": 1,
+  "demo_window_ids": 455,
+  "demo_window_rows": 454,
+  "core returns missing": 1
+ }
+}

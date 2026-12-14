@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-14
+
+### Added
+
+- Layered benchmark v2 (`benchmark/v2.py`, spec in `benchmark/V2-SPEC.md`): the same 1,382 weekly decisions and the same frozen outcomes as v1, but the model can also see multi-timeframe candles (1h, 4h, 1d, 1w), macro context (SPX, VIX, VVIX, US 10Y, CP-09 state) and, when built, news headlines and Control Panel strategy cards. Variants V0 to V4 switch layers on one at a time, so each layer's contribution is measured.
+- Layer builders `benchmark/layers/candles.py` (from the one-minute archive, server1) and `macro.py` (Cboe, FRED, the CP-09 engine), each with a point-in-time test (the text must not change when future data is appended) and a blindness check (no pair, dates or price levels).
+- `v2.py eval`: accuracy, Brier score, log loss and long/cash return per contender, 95% intervals from a bootstrap that resamples whole weeks, paired difference against the "always long" baseline, and four baselines (always long, always cash, 7-day momentum, 7-day reversal).
+- Site section "Data layers" with the results (`data/v2.json`).
+
+### Changed
+
+- Tie rule for probabilities: p_up of exactly 0.5 counts as "down" and the prompt forbids it; models must take a side.
+
 ## [0.14.0] - 2026-12-14
 
 ### Added

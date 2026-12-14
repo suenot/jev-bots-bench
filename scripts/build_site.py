@@ -75,6 +75,9 @@ def main() -> None:
     names.update({"kairos": "Kairos (DMind)", "gpt_6_luna_decisions": "GPT-6 Luna Decisions", "microsoft_decision_1_1": "Microsoft Decision 1.1"})
     arena = arena_rounds(names)
     (output / "data" / "rounds.json").write_text(json.dumps(arena, separators=(",", ":")) + "\n")
+    layered = SOURCE / "data" / "v2.json"  # layered benchmark v2 panels, written by benchmark/v2.py eval --site
+    if layered.exists():
+        shutil.copy2(layered, output / "data" / "v2.json")
     shutil.copy2(ROOT / "VERSION", output / "version.txt")
     print(f"Built {output} with {len(data['runs'])} measured rows, {len(data['models'])} catalog entries and {len(arena['rounds'])} arena rounds")
 

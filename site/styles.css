@@ -236,3 +236,4 @@ section{position:relative}
   .big .w{opacity:1}
   .pin-section{height:auto}.pin-stage{position:relative;height:auto;min-height:100vh}
 }
+.ly-h{margin:32px 0 12px;font:600 15px var(--mono,monospace);color:var(--ink2)}

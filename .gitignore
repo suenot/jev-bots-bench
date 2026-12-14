@@ -22,4 +22,5 @@ site/dist/
 secrets/
 tmp/
 adapters/.arena-*
-
+data/weekly-v2/cache/
+data/weekly-v2/inputs-*.jsonl
