@@ -678,12 +678,12 @@
 
   /* ---------- layered benchmark v2 ---------- */
   let V2D = null;
-  const V2_MODELS = { sonnet55: 'Sonnet 5.5', haiku55: 'Haiku 5.5' };
+  const V2_MODELS = { laya: 'Laya', nico_open_jev: 'Open-Jev (nico-martin)', gliner25: 'GLiNER2.5-Decide', kev: 'Kev', jevk5: 'JevK5' };
   const V2_VARIANTS = () => ({
     V0: T('28 дневных доходностей (как в первом тесте)', '28 daily returns (as in the first test)'),
     V1: T('+ свечи 1ч, 4ч, 1д, 1н', '+ 1h, 4h, 1d, 1w candles'),
     V2: T('+ макро: SPX, VIX, VVIX, 10Y, правило CP-09', '+ macro: SPX, VIX, VVIX, 10Y, rule CP-09'),
-    V3: T('+ макро и карточки стратегий Control Panel', '+ macro and Control Panel strategy cards'),
+    V3: T('+ карточки стратегий (только для LLM)', '+ strategy cards (LLMs only)'),
   });
   function renderLayers() {
     const sec = $('#layers');
@@ -693,8 +693,8 @@
     $('#ly-kicker').textContent = T('06 / слои данных', '06 / data layers');
     $('#ly-title').innerHTML = T('Что дают модели <span class="accent">дополнительные данные.</span>', 'What extra data <span class="accent">gives a model.</span>');
     $('#ly-lead').textContent = T(
-      'Те же решения и те же исходы, что в первом тесте, но модель видит больше: свечи на нескольких таймфреймах, макро-контекст, новости и карточки стратегий. Слои включаются по одному, поэтому видно вклад каждого. Выборка: последние недели истории, девять пар. Доверительные интервалы считаются по неделям целиком.',
-      'The same decisions and outcomes as in the first test, but the model sees more: candles on several timeframes, macro context, news and strategy cards. Layers are switched on one at a time, so each contribution is visible. The sample: the most recent weeks of the history, nine pairs. Confidence intervals resample whole weeks.');
+      'Те же решения и те же исходы, что в первом тесте, но модель видит больше: свечи на нескольких таймфреймах и макро-контекст. Слои включаются по одному, поэтому видно вклад каждого. Участники только Jev-модели. Выборка: последние недели истории, девять пар. Доверительные интервалы считаются по неделям целиком.',
+      'The same decisions and outcomes as in the first test, but the model sees more: candles on several timeframes and macro context. Layers are switched on one at a time, so each contribution is visible. Contenders are Jev models only. The sample: the most recent weeks of the history, nine pairs. Confidence intervals resample whole weeks.');
     const labels = V2_VARIANTS();
     const host = $('#ly-panels'); host.replaceChildren();
     for (const [pk, P] of Object.entries(V2D.panels)) {
@@ -713,7 +713,7 @@
         el('th', { class: 'rowhead' }, el('span', { class: 'name', text: r.title }), el('span', { class: 'sub', text: r.sub })),
         el('td', {}, el('span', { class: 'v', text: pc(r.m.accuracy) })),
         el('td', {}, el('span', { class: 'mono dim', text: '[' + pc(r.m.accuracy_ci95[0]) + ', ' + pc(r.m.accuracy_ci95[1]) + ']' })),
-        el('td', {}, el('span', { class: 'v', text: r.m.brier.toFixed(4) })),
+        el('td', {}, el('span', { class: 'v', text: r.m.brier == null ? '-' : r.m.brier.toFixed(4) })),
         el('td', {}, el('span', { class: 'v ' + (r.m.return_pct_mean_pair > 0 ? 'pos' : r.m.return_pct_mean_pair < 0 ? 'neg' : ''), text: signed(r.m.return_pct_mean_pair, f2) + '%' })),
         el('td', {}, d ? el('span', { class: 'mono ' + (sig ? (d[0] > 0 ? 'pos' : 'neg') : 'dim'), text: '[' + signed(d[0] * 100, f2) + ', ' + signed(d[1] * 100, f2) + '] ' + T('п.п.', 'pp') }) : el('span', { class: 'mono dim', text: '-' })));
     }));

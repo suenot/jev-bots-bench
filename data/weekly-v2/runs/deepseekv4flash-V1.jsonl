@@ -306,3 +306,7 @@
 {"api": {"cached_tokens": 0, "input_tokens": 845, "output_tokens": 3522}, "id": "e001373", "latency_ms": 20460.687, "prediction": "down", "probabilities": {"down": 0.62, "up": 0.38}}
 {"api": {"cached_tokens": 0, "input_tokens": 788, "output_tokens": 1313}, "id": "e001374", "latency_ms": 7593.949, "prediction": "up", "probabilities": {"down": 0.45, "up": 0.55}}
 {"api": {"cached_tokens": 0, "input_tokens": 788, "output_tokens": 860}, "id": "e001375", "latency_ms": 6310.992, "prediction": "down", "probabilities": {"down": 0.65, "up": 0.35}}
+{"api": {"cached_tokens": 0, "input_tokens": 788, "output_tokens": 2470}, "id": "e001376", "latency_ms": 14154.83, "prediction": "down", "probabilities": {"down": 0.6, "up": 0.4}}
+{"api": {"cached_tokens": 0, "input_tokens": 788, "output_tokens": 1742}, "id": "e001379", "latency_ms": 10126.908, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 0, "input_tokens": 867, "output_tokens": 3088}, "id": "e001381", "latency_ms": 26518.996, "prediction": "down", "probabilities": {"down": 0.55, "up": 0.45}}
+{"api": {"cached_tokens": 0, "input_tokens": 788, "output_tokens": 889}, "id": "e001382", "latency_ms": 6135.251, "prediction": "down", "probabilities": {"down": 0.62, "up": 0.38}}

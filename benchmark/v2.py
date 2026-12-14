@@ -205,12 +205,25 @@ def cluster_bootstrap(rows, stat, draws=1000, seed=7):
     return values[int(0.025 * draws)], values[int(0.975 * draws) - 1]
 
 
+def p_up_of(row):
+    """Probability of up from a response row; an answer with only a prediction counts as 0.55 / 0.45."""
+    if "probabilities" in row:
+        return float(row["probabilities"]["up"])
+    if row.get("prob_up") is not None:
+        return float(row["prob_up"])
+    return 0.55 if row["prediction"] == "up" else 0.45
+
+
 def evaluate(args):
+    prediction_only = set()
     settlements = {r["id"]: r for r in read_jsonl(V1 / "settlements.jsonl") if r["asof"] >= args.since}
     runs = {}
     for path in args.runs:
         name = Path(path).stem
-        rows = {r["id"]: r["probabilities"]["up"] for r in read_jsonl(path) if r["id"] in settlements}
+        raw = [r for r in read_jsonl(path) if r["id"] in settlements]
+        rows = {r["id"]: p_up_of(r) for r in raw}
+        if any("probabilities" not in r and "prob_up" not in r for r in raw):
+            prediction_only.add(name)  # answers are up/down only: no honest probability, so no Brier or log loss
         runs[name] = rows
     common = set(settlements)
     for rows in runs.values():
@@ -230,8 +243,13 @@ def evaluate(args):
     for name, probs in contenders.items():
         m = metrics_of(rows, probs)
         m["return_pct_mean_pair"] = long_cash_return(replay, rows, probs)
+        if name in prediction_only:
+            m["brier"] = None
+            m["log_loss"] = None
+            m["prediction_only"] = True
         m["accuracy_ci95"] = cluster_bootstrap(rows, lambda s, p=probs: metrics_of(s, p)["accuracy"], args.draws)
-        m["brier_ci95"] = cluster_bootstrap(rows, lambda s, p=probs: metrics_of(s, p)["brier"], args.draws)
+        if name not in prediction_only:
+            m["brier_ci95"] = cluster_bootstrap(rows, lambda s, p=probs: metrics_of(s, p)["brier"], args.draws)
         if name != "baseline:always_up":
             m["accuracy_minus_always_up_ci95"] = cluster_bootstrap(
                 rows, lambda s, p=probs: metrics_of(s, p)["accuracy"] - metrics_of(s, ref)["accuracy"], args.draws)
@@ -253,7 +271,7 @@ def evaluate(args):
     for name, m in sorted(result["contenders"].items(), key=lambda kv: -kv[1]["accuracy"]):
         lo, hi = m["accuracy_ci95"]
         d = m.get("accuracy_minus_always_up_ci95")
-        print(f"{name:34} {m['accuracy']*100:6.1f} [{lo*100:5.1f},{hi*100:5.1f}] {m['brier']:6.4f} {m['return_pct_mean_pair']:7.1f}  " + (f"[{d[0]*100:+.1f},{d[1]*100:+.1f}]" if d else ""))
+        print(f"{name:34} {m['accuracy']*100:6.1f} [{lo*100:5.1f},{hi*100:5.1f}] {(m['brier'] if m['brier'] is not None else float('nan')):6.4f} {m['return_pct_mean_pair']:7.1f}  " + (f"[{d[0]*100:+.1f},{d[1]*100:+.1f}]" if d else ""))
 
 
 def build(args):

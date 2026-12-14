@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-14
+
+### Added
+
+- "Data layers" is back with Jev models only. First panel: Laya, Open-Jev and GLiNER2.5-Decide on the v1 text over all three years (1,381 decisions, 155 weeks), with 95% intervals from a bootstrap over whole weeks and the four baselines. None beats "always cash" or "always long" by a margin outside the interval; Open-Jev answers "up" every week, so it equals "always long" exactly; GLiNER answers up or down only, so it has no Brier score.
+- `scripts/`-free server queue: the layered inputs (V1 candles, V2 candles and macro) for the last 51 weeks run on the Jev models on server1 one model at a time (Laya, then Open-Jev, then GLiNER), results will be added to the same section when they finish.
+
+### Changed
+
+- `v2.py eval` accepts answers without probabilities (prediction only) and then reports no Brier score or log loss.
+
 ## [0.15.2] - 2026-12-14
 
 ### Removed
