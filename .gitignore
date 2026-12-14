@@ -27,3 +27,5 @@ data/weekly-v2/inputs-*.jsonl
 data/news-v3/raw/
 data/news-v3/candles/
 data/news-v3/macro-min/
+data/news-v3/week-*/events-*.jsonl
+data/news-v3/week-*/smoke-*.jsonl
