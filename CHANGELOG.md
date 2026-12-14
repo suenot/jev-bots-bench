@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-14
+
+### Removed
+
+- The "Data layers" results are withdrawn from the site (the section hides until there are results). The 0.15.1 table compared Haiku 5.5, Sonnet 5.5 and GPT-OSS 20B, which are not Jev Bench participants. The responses stay in `data/weekly-v2/runs/` as reference only. The layers and `v2.py eval` stay; the next results must come from the Jev models.
+
 ## [0.15.1] - 2026-12-14
 
 ### Added
