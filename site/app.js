@@ -683,8 +683,7 @@
     V0: T('28 дневных доходностей (как в первом тесте)', '28 daily returns (as in the first test)'),
     V1: T('+ свечи 1ч, 4ч, 1д, 1н', '+ 1h, 4h, 1d, 1w candles'),
     V2: T('+ макро: SPX, VIX, VVIX, 10Y, правило CP-09', '+ macro: SPX, VIX, VVIX, 10Y, rule CP-09'),
-    V3: T('+ заголовки новостей за 7 дней', '+ headlines of the last 7 days'),
-    V4: T('+ карточки стратегий Control Panel', '+ Control Panel strategy cards'),
+    V3: T('+ макро и карточки стратегий Control Panel', '+ macro and Control Panel strategy cards'),
   });
   function renderLayers() {
     const sec = $('#layers');

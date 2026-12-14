@@ -4,9 +4,9 @@
 The decisions and outcomes are the frozen v1 ones (data/weekly-v1/settlements.jsonl). Layers are built by
 benchmark/layers/*.py into data/weekly-v2/layers/<layer>.jsonl. Variants switch layers on and off:
 
-  V0  v1 text only (28 daily returns)             V3  + news headlines
-  V1  + multi-timeframe candles                   V4  V3 + Control Panel strategy cards in the system prompt
-  V2  + macro (SPX, VIX, VVIX, 10Y, CP-09)
+  V0  v1 text only (28 daily returns)             V3  V2 + Control Panel strategy cards in the system prompt
+  V1  + multi-timeframe candles                   (news layer: no historical coverage, see layers/news.REPORT.md;
+  V2  + macro (SPX, VIX, VVIX, 10Y, CP-09)         it is used only when a news.jsonl row exists)
 
   python3 benchmark/v2.py build --variant V2
   OPENROUTER_API_KEY=... python3 benchmark/v2.py run --variant V2 --model anthropic/claude-sonnet-5.5 --id sonnet55 --since 2025-03-01
@@ -37,8 +37,7 @@ VARIANTS = {
     "V0": [],
     "V1": ["candles"],
     "V2": ["candles", "macro"],
-    "V3": ["candles", "macro", "news"],
-    "V4": ["candles", "macro", "news"],  # plus the strategy cards in the system prompt
+    "V3": ["candles", "macro"],  # plus the strategy cards in the system prompt
 }
 TITLES = {"candles": "Candles on several timeframes (relative values)", "macro": "Macro context", "news": "Headlines of the previous 7 days"}
 
@@ -80,7 +79,7 @@ def build_inputs(variant):
 
 
 def system_prompt(variant):
-    if variant == "V4":
+    if variant == "V3":
         return SYSTEM + CARDS_NOTE + PACK.read_text(encoding="utf-8")
     return SYSTEM
 

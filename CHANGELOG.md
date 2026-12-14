@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-14
+
+### Added
+
+- First measured results of the layered benchmark (site section "Data layers", `results/v2/`): Haiku 5.5 on all 1,381 decisions of three years and on the last 51 weeks with each layer switched on, Sonnet 5.5 (first 100 decisions only: the OpenRouter balance allowed no more) and GPT-OSS 20B against Haiku on the same decisions. Over three years neither the candles nor the macro layer gives a measurable edge (accuracy 49.0% to 49.4%, intervals contain 50%). In the last 51 weeks, which fell, candles raise Haiku from 51.4% to 54.5% and the strategy cards to 54.9%, which equals the "always cash" baseline (54.9%) and earns less.
+- Model responses of every run in `data/weekly-v2/runs/`.
+
+### Changed
+
+- Variant V3 is now "V2 plus the Control Panel strategy cards"; the news layer has no historical coverage (GDELT answers 429, the Telegram archive token has expired) and is left out of the variants. `layers/news.py` stays for live weeks.
+- The model request asks for JSON with `response_format` and allows reasoning tokens (4,000 max), because some models returned empty text at 60 tokens.
+
 ## [0.15.0] - 2026-12-14
 
 ### Added

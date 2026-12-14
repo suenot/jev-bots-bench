@@ -99,3 +99,26 @@ not prove anonymity. The inventory distinguishes project source commits from
 weight revisions. Kairos is hosted and has no published revision pin.
 
 `audit` checks that truncating and mutating future settlement prices does not alter past replay results. Unit tests also change future daily bars and assert earlier model requests and settlement outcomes remain identical. This is a causality check of the harness, not proof that a third-party model was never trained on future market history. For every published model result, record the adapter commit, dependency versions, response file hash, and any documented training cutoff. An unknown cutoff must be marked unknown: that result is a retrospective diagnostic, not an out-of-sample claim.
+
+## Layered inputs (v2)
+
+`benchmark/v2.py` re-asks the same 1,382 weekly questions with richer inputs and scores them against the same frozen outcomes. Contract and layer rules: [`V2-SPEC.md`](V2-SPEC.md).
+
+| Variant | Model sees |
+| --- | --- |
+| V0 | v1 text: 28 daily log returns |
+| V1 | V0 + candles on 1h, 4h, 1d, 1w |
+| V2 | V1 + macro: SPX, VIX, VVIX, 10Y yield, CP-09 state |
+| V3 | V2 + the Control Panel strategy cards in the system prompt |
+
+The news layer (`layers/news.py`) has no historical coverage (GDELT rate limits, Telegram archive token expired), so it is not part of any variant; it works for live weeks.
+
+```sh
+python3 -m unittest discover -s benchmark/tests
+python3 benchmark/layers/candles.py --help     # run on server1 where the one-minute archive lives
+python3 benchmark/layers/macro.py --help
+OPENROUTER_API_KEY=... python3 benchmark/v2.py run --variant V2 --model anthropic/claude-haiku-5.5 --id haiku55 --since 2023-01-01
+python3 benchmark/v2.py eval --since 2023-01-01 --site --panel full data/weekly-v2/runs/haiku55-V0.jsonl data/weekly-v2/runs/haiku55-V2.jsonl
+```
+
+`eval` reports accuracy, Brier score, log loss and the long/cash return per contender, 95% intervals from a bootstrap that resamples whole weeks (the nine pairs of a week stay together), and the paired difference against "always long". Only ids present in every given run are compared. A p_up of exactly 0.5 counts as "down".
