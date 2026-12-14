@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- News-event benchmark (v3), the task the Jev models and Kairos are built for: one headline, one coin, answer Buy, Sell or Skip. Same protocol as the public arena of a competing lab: entry on the first 1-minute bar 60 s after the headline reached the database, fixed hold, 13 bp round trip. `benchmark/news_v3.py` builds the inputs (headline, this coin's 1h, 4h and 1d candles, macro from US index, credit, gold, dollar and VIX ETFs plus Cboe VIX), every candle is a complete bar closed before the headline (asserted, with tests); `benchmark/news_v3_eval.py` scores decisions with one position per coin and hour-block bootstrap intervals.
+- First week built: 2026-02-09..16, 1,718 headline-coin events from the katelabs point-in-time archive. Inputs are not published (licence is non-commercial); only results will be.
+
 ## [0.15.3] - 2026-12-14
 
 ### Added

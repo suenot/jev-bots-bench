@@ -24,3 +24,6 @@ tmp/
 adapters/.arena-*
 data/weekly-v2/cache/
 data/weekly-v2/inputs-*.jsonl
+data/news-v3/raw/
+data/news-v3/candles/
+data/news-v3/macro-min/
